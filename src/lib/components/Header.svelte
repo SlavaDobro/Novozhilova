@@ -39,8 +39,8 @@
 			</span>
 		</a>
 
-		<nav class="hidden lg:block" aria-label="Разделы">
-			<ul class="flex items-center gap-7 text-[0.95rem] text-ink-2">
+		<nav class="hidden xl:block" aria-label="Разделы">
+			<ul class="flex items-center gap-7 text-[0.95rem] whitespace-nowrap text-ink-2">
 				{#each nav as item}
 					<li><a class="navlink" href={item.href}>{item.label}</a></li>
 				{/each}
@@ -51,7 +51,7 @@
 			<a href="#contact" class="btn btn-primary hidden !min-h-11 sm:inline-flex">Обсудить задачу</a>
 			<button
 				type="button"
-				class="burger lg:hidden"
+				class="burger xl:hidden"
 				aria-expanded={open}
 				aria-controls="mobile-nav"
 				aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
@@ -65,7 +65,7 @@
 	{#if open}
 		<nav
 			id="mobile-nav"
-			class="border-t border-line bg-paper lg:hidden"
+			class="border-t border-line bg-paper xl:hidden"
 			aria-label="Разделы"
 			transition:fly={{ y: -8, duration: ms(200), easing: cubicOut }}
 		>
@@ -141,7 +141,7 @@
 		background: var(--color-sheet);
 	}
 
-	@media (min-width: 1024px) {
+	@media (min-width: 1280px) {
 		.burger {
 			display: none;
 		}
