@@ -2,24 +2,32 @@
 
 @theme {
 	--font-sans: 'Geologica Variable', 'Segoe UI', system-ui, sans-serif;
+	--font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
 
-	/* Палитра снята с фотосессии: студийный белый, синий пиджак, красная блузка,
-	   бежевые строки группировок — как в отчётах 1С */
-	--color-paper: #f4f5f7;
+	/* Чернила, фарфор, сургуч. Палитра снята с фотосессии:
+	   синий пиджак, студийный белый, красная блузка */
+	--color-night: #0d1424;
+	--color-night-2: #151f36;
+	--color-porcelain: #eef0f3;
 	--color-sheet: #ffffff;
-	--color-ink: #16203a;
-	--color-ink-2: #4c5670;
+	--color-ink: #121a2e;
+	--color-ink-2: #4a5370;
 	--color-ink-3: #626a80;
-	--color-line: #dadee6;
-	--color-line-2: #e9ecf1;
-	--color-signal: #c8243a;
-	--color-signal-dark: #a51b2f;
-	--color-group: #f3ecdd;
-	--color-group-2: #faf6ee;
-	--color-linen: #e9e0d4;
-	--color-night: #121a30;
+	--color-line: #d9dde5;
+	--color-line-2: #e8ebf0;
+	--color-claret: #a3192f;
+	--color-claret-dark: #861326;
+	--color-champagne: #cbb58c;
+	--color-group: #f1eadb;
+	--color-group-2: #f8f4ec;
+
+	/* совместимость со старыми именами */
+	--color-paper: #eef0f3;
+	--color-signal: #a3192f;
+	--color-signal-dark: #861326;
 
 	--ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+	--ease-cinema: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @layer base {
@@ -29,13 +37,22 @@
 		scroll-padding-top: 5rem;
 	}
 
+	html.lenis,
+	html.lenis body {
+		height: auto;
+	}
+
+	html.lenis {
+		scroll-behavior: auto;
+	}
+
 	body {
-		background: var(--color-paper);
+		background: var(--color-porcelain);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
 		font-size: 1rem;
-		line-height: 1.55;
-		font-optical-sizing: auto;
+		font-weight: 350;
+		line-height: 1.6;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
 	}
@@ -57,23 +74,27 @@
 	}
 
 	::selection {
-		background: var(--color-group);
-		color: var(--color-ink);
+		background: var(--color-claret);
+		color: #fff;
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-signal);
+		outline: 2px solid var(--color-claret);
 		outline-offset: 3px;
-		border-radius: 4px;
+		border-radius: 3px;
+	}
+
+	.on-dark :focus-visible {
+		outline-color: var(--color-champagne);
 	}
 }
 
 @layer components {
 	.wrap {
 		width: 100%;
-		max-width: 80rem;
+		max-width: 84rem;
 		margin-inline: auto;
-		padding-inline: 1rem;
+		padding-inline: 1.25rem;
 	}
 
 	@media (min-width: 640px) {
@@ -84,8 +105,13 @@
 
 	@media (min-width: 1280px) {
 		.wrap {
-			padding-inline: 3rem;
+			padding-inline: 3.5rem;
 		}
+	}
+
+	.serif {
+		font-family: var(--font-serif);
+		font-variant-numeric: lining-nums;
 	}
 
 	.num {
@@ -93,20 +119,39 @@
 		font-feature-settings: 'tnum' 1;
 	}
 
+	/* заголовок секции: антиква, плотная, без капса */
+	.display {
+		font-family: var(--font-serif);
+		font-weight: 500;
+		font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
+		line-height: 0.98;
+		letter-spacing: -0.015em;
+		font-variant-numeric: lining-nums;
+	}
+
+	.lead {
+		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+		line-height: 1.6;
+		color: var(--color-ink-2);
+		font-weight: 330;
+	}
+
 	.btn {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.6rem;
-		min-height: 3rem;
-		padding: 0 1.4rem;
-		border-radius: 999px;
-		font-weight: 500;
-		font-size: 1rem;
+		min-height: 3.25rem;
+		padding: 0 1.75rem;
+		border-radius: 3px;
+		font-weight: 450;
+		font-size: 0.98rem;
+		letter-spacing: 0.005em;
 		line-height: 1;
 		white-space: nowrap;
 		transition-property: background-color, color, border-color, scale;
-		transition-duration: 150ms;
+		transition-duration: 200ms;
 		transition-timing-function: ease-out;
 	}
 
@@ -115,36 +160,46 @@
 	}
 
 	.btn-primary {
-		background: var(--color-signal);
+		background: var(--color-claret);
+		color: #fff;
+	}
+
+	.btn-line {
+		border: 1px solid var(--color-line);
+		color: var(--color-ink);
+	}
+
+	.btn-line-dark {
+		border: 1px solid rgb(255 255 255 / 0.28);
 		color: #fff;
 	}
 
 	@media (hover: hover) {
 		.btn-primary:hover {
-			background: var(--color-signal-dark);
+			background: var(--color-claret-dark);
 		}
-		.btn-ghost:hover {
+		.btn-line:hover {
 			border-color: var(--color-ink);
 		}
+		.btn-line-dark:hover {
+			border-color: #fff;
+		}
 	}
 
-	.btn-ghost {
-		border: 1px solid var(--color-line);
-		color: var(--color-ink);
-		background: var(--color-sheet);
+	/* тонкое зерно на тёмных секциях — фактура бумаги и чернил */
+	.grain {
+		position: relative;
+		isolation: isolate;
 	}
 
-	.h2 {
-		font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
-		line-height: 1.04;
-		letter-spacing: -0.025em;
-		font-weight: 600;
-	}
-
-	.lead {
-		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-		line-height: 1.5;
-		color: var(--color-ink-2);
+	.grain::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		opacity: 0.07;
+		background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 	}
 }
 
@@ -156,7 +211,9 @@
 	*::before,
 	*::after {
 		animation-duration: 1ms !important;
+		animation-delay: 0ms !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 1ms !important;
+		transition-delay: 0ms !important;
 	}
 }

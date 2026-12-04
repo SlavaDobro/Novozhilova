@@ -1,21 +1,21 @@
 <script lang="ts">
 	const steps = [
-		{ t: 'Смотрю вашу базу', d: 'Какая конфигурация и версия, как сейчас ведётся учёт, где теряются цифры.' },
-		{ t: 'Договариваемся об отчётах', d: 'Какие вопросы вы хотите закрывать и в каком разрезе: по направлениям, проектам, точкам.' },
-		{ t: 'Настраиваю справочники и отчёты', d: 'Статьи, правила разнесения, нужные версии отчётов. Если нужна доработка, пишу ТЗ.' },
-		{ t: 'Сверяем и передаю', d: 'Проверяем цифры на ваших данных, показываю, как пользоваться отчётами.' }
+		{ t: 'Смотрю вашу базу', d: 'Какая конфигурация и версия, как сейчас ведётся учёт, где расходятся цифры.' },
+		{ t: 'Решаем, какие нужны отчёты', d: 'На какие вопросы они должны отвечать и нужен ли разрез по направлениям или проектам.' },
+		{ t: 'Настраиваю', d: 'Привожу в порядок справочники и собираю отчёты. Если без доработки никак, пишу ТЗ.' },
+		{ t: 'Сверяем и передаю', d: 'Проверяем отчёты на ваших данных за прошлые месяцы. Показываю, где что смотреть.' }
 	];
 </script>
 
-<section id="process" class="py-20 lg:py-32">
+<section id="process" class="bg-porcelain py-24 lg:py-36">
 	<div class="wrap">
-		<h2 class="h2 max-w-[16ch]">Как проходит работа</h2>
+		<h2 class="display max-w-[14ch]">Как идёт работа</h2>
 
-		<ol class="mt-12 grid gap-0 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+		<ol class="steps mt-14 lg:mt-20">
 			{#each steps as s, i}
 				<li class="step">
-					<span class="num step-n" aria-hidden="true">{i + 1}</span>
-					<h3 class="mt-5 text-[1.2rem] leading-snug font-semibold tracking-[-0.015em]">{s.t}</h3>
+					<span class="step-n serif" aria-hidden="true">{i + 1}</span>
+					<h3 class="mt-6 text-[1.15rem] leading-snug font-[500]">{s.t}</h3>
 					<p class="mt-2 text-ink-2">{s.d}</p>
 				</li>
 			{/each}
@@ -24,27 +24,35 @@
 </section>
 
 <style>
-	.step {
-		padding: 1.75rem 0;
-		border-top: 1px solid var(--color-line);
+	.steps {
+		display: grid;
+		gap: 0;
 	}
 
 	@media (min-width: 640px) {
-		.step {
-			padding: 1.75rem 1.5rem 0 0;
+		.steps {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 2.5rem;
 		}
+	}
+
+	@media (min-width: 1024px) {
+		.steps {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.step {
+		padding: 2rem 0 2.5rem;
+		border-top: 1px solid var(--color-line);
 	}
 
 	.step-n {
 		display: block;
-		font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
-		line-height: 1;
-		font-weight: 300;
-		letter-spacing: -0.04em;
-		color: var(--color-ink-3);
-	}
-
-	.step:last-child .step-n {
-		color: var(--color-signal);
+		font-size: clamp(4rem, 3rem + 3vw, 5.75rem);
+		line-height: 0.8;
+		font-weight: 400;
+		font-feature-settings: 'onum' 1;
+		color: var(--color-claret);
 	}
 </style>

@@ -9,7 +9,7 @@
 	const dirs: Dir[] = [
 		{
 			title: 'Номенклатура',
-			text: 'Группы товаров и услуг, по которым потом считаются выручка, себестоимость и маржа.',
+			text: 'Группы товаров и услуг. От них зависит, в каких разрезах потом считаются выручка и маржа.',
 			tree: [
 				{ label: 'Товары', children: ['Готовая продукция', 'Товары для перепродажи'] },
 				{ label: 'Материалы', children: ['Сырьё', 'Упаковка'] },
@@ -18,7 +18,7 @@
 		},
 		{
 			title: 'Статьи доходов и расходов',
-			text: 'Основа отчёта о прибылях и убытках: каждая трата попадает в понятную статью, а не в «прочие».',
+			text: 'На них стоит отчёт о прибылях и убытках. Каждая трата получает свою статью с понятным названием.',
 			tree: [
 				{ label: 'Коммерческие расходы', children: ['Реклама', 'Доставка покупателям'] },
 				{ label: 'Управленческие расходы', children: ['Оплата труда', 'Аренда офиса'] },
@@ -27,7 +27,7 @@
 		},
 		{
 			title: 'Статьи движения денег',
-			text: 'Основа отчёта ДДС: поступления и выплаты разложены так, чтобы видеть, куда уходят деньги.',
+			text: 'На них стоит ДДС. Поступления, выплаты и перемещения между своими счетами разведены по разным группам.',
 			tree: [
 				{ label: 'Поступления', children: ['От покупателей', 'Займы полученные'] },
 				{ label: 'Выплаты', children: ['Поставщикам', 'Налоги и взносы'] },
@@ -36,50 +36,40 @@
 		}
 	];
 
-	// какие группы раскрыты: по умолчанию первая в каждом справочнике
 	let openMap = $state<Record<string, boolean>>(
 		Object.fromEntries(dirs.map((d) => [`${d.title}/${d.tree[0].label}`, true]))
 	);
-
-	function toggle(key: string) {
-		openMap[key] = !openMap[key];
-	}
 </script>
 
-<section id="directories" class="bg-sheet py-20 lg:py-32">
+<section id="directories" class="bg-porcelain py-24 lg:py-36">
 	<div class="wrap">
 		<div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-			<h2 class="h2 lg:col-span-7">Отчёты сходятся, когда в&nbsp;справочниках порядок</h2>
-			<p class="lead lg:col-span-5 lg:pb-1">
-				Настраиваю справочники под управленческий учёт. Если статьи заведены как попало, никакой
-				отчёт не&nbsp;покажет правду. Поэтому начинаю с&nbsp;них.
+			<h2 class="display lg:col-span-7">Сначала порядок в&nbsp;справочниках</h2>
+			<p class="lead lg:col-span-5 lg:pb-2">
+				Если половина расходов лежит в&nbsp;статье «Прочие», отчёт о&nbsp;прибылях и&nbsp;убытках ничего не&nbsp;объяснит.
+				Поэтому до&nbsp;настройки отчётов я&nbsp;перебираю справочники.
 			</p>
 		</div>
 
-		<div class="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:gap-6">
+		<div class="mt-14 grid gap-5 md:grid-cols-3 lg:mt-20 lg:gap-8">
 			{#each dirs as d}
-				<article class="flex flex-col rounded-[14px] bg-paper p-5 ring-1 ring-line sm:p-6">
-					<h3 class="text-[1.25rem] font-semibold tracking-[-0.015em]">{d.title}</h3>
-					<p class="mt-2 text-[0.95rem] text-ink-2">{d.text}</p>
+				<article class="card">
+					<h3 class="serif text-[1.7rem] leading-[1.05] font-medium">{d.title}</h3>
+					<p class="mt-3 text-[0.95rem] text-ink-2">{d.text}</p>
 
-					<ul class="mt-6 rounded-[10px] bg-sheet p-2 ring-1 ring-line-2" aria-label="Пример справочника «{d.title}»">
+					<ul class="tree-list" aria-label="Пример справочника «{d.title}»">
 						{#each d.tree as node}
 							{@const key = `${d.title}/${node.label}`}
 							<li>
-								<button
-									type="button"
-									class="node"
-									aria-expanded={!!openMap[key]}
-									onclick={() => toggle(key)}
-								>
+								<button type="button" class="node" aria-expanded={!!openMap[key]} onclick={() => (openMap[key] = !openMap[key])}>
 									<span class="box" aria-hidden="true">{openMap[key] ? '−' : '+'}</span>
 									<span class="folder" aria-hidden="true"></span>
 									{node.label}
 								</button>
 								{#if openMap[key] && node.children}
-									<ul transition:slide={{ duration: ms(220), easing: cubicOut }}>
+									<ul class="kids" transition:slide={{ duration: ms(240), easing: cubicOut }}>
 										{#each node.children as c}
-											<li class="leaf"><span class="dash" aria-hidden="true"></span>{c}</li>
+											<li class="leaf">{c}</li>
 										{/each}
 									</ul>
 								{/if}
@@ -93,16 +83,37 @@
 </section>
 
 <style>
+	.card {
+		display: flex;
+		flex-direction: column;
+		padding: 1.75rem 1.5rem 1.25rem;
+		border-radius: 4px;
+		background: var(--color-sheet);
+		box-shadow: 0 24px 60px -44px rgb(13 20 36 / 0.5);
+	}
+
+	@media (min-width: 1024px) {
+		.card {
+			padding: 2.25rem 2rem 1.5rem;
+		}
+	}
+
+	.tree-list {
+		margin-top: 1.75rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--color-line-2);
+	}
+
 	.node {
 		display: flex;
 		align-items: center;
-		gap: 0.55rem;
+		gap: 0.6rem;
 		width: 100%;
-		min-height: 2.5rem;
-		padding: 0 0.6rem;
-		border-radius: 6px;
+		min-height: 2.6rem;
+		padding: 0 0.4rem;
+		border-radius: 3px;
 		text-align: left;
-		font-weight: 500;
+		font-weight: 450;
 		font-size: 0.95rem;
 		transition: background-color 150ms ease-out;
 	}
@@ -118,21 +129,21 @@
 		place-items: center;
 		width: 1rem;
 		height: 1rem;
+		flex-shrink: 0;
 		border: 1px solid #cdbf9f;
-		border-radius: 3px;
+		border-radius: 2px;
 		font-size: 0.72rem;
 		line-height: 1;
 		color: var(--color-ink-2);
-		flex-shrink: 0;
 	}
 
 	.folder {
-		width: 1.05rem;
-		height: 0.8rem;
-		border-radius: 2px 3px 3px 3px;
-		background: #e2c97f;
 		position: relative;
+		width: 1.05rem;
+		height: 0.78rem;
 		flex-shrink: 0;
+		border-radius: 1px 2px 2px 2px;
+		background: #dcc488;
 	}
 
 	.folder::before {
@@ -143,21 +154,29 @@
 		width: 45%;
 		height: 4px;
 		border-radius: 2px 2px 0 0;
-		background: #d6b863;
+		background: #cfb26a;
+	}
+
+	.kids {
+		margin-left: 0.9rem;
+		padding-left: 1.4rem;
+		border-left: 1px solid var(--color-line);
 	}
 
 	.leaf {
+		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 0.6rem;
-		min-height: 2.25rem;
-		padding-left: 2.25rem;
+		min-height: 2.2rem;
 		font-size: 0.92rem;
 		color: var(--color-ink-2);
 	}
 
-	.dash {
-		width: 0.7rem;
+	.leaf::before {
+		content: '';
+		position: absolute;
+		left: -1.4rem;
+		width: 0.9rem;
 		height: 1px;
 		background: var(--color-line);
 	}

@@ -111,26 +111,26 @@
 
 <div
 	bind:this={card}
-	class="relative overflow-hidden rounded-[14px] bg-sheet shadow-[0_1px_0_rgba(22,32,58,0.04),0_24px_60px_-24px_rgba(22,32,58,0.35)] ring-1 ring-ink/8"
+	class="relative overflow-hidden rounded-[4px] bg-sheet text-ink shadow-[0_2px_0_rgba(13,20,36,0.04),0_40px_80px_-30px_rgba(5,9,20,0.55),0_14px_30px_-18px_rgba(5,9,20,0.35)]"
 >
 	<!-- шапка карточки -->
-	<div class="flex items-start justify-between gap-4 border-b border-line-2 px-4 pt-4 pb-3 sm:px-5">
+	<div class="flex items-start justify-between gap-4 border-b border-line-2 px-4 pt-5 pb-4 sm:px-6">
 		<div class="min-w-0">
-			<p class="text-[0.95rem] font-semibold leading-tight">
+			<p class="serif text-[1.45rem] leading-[1.05] font-semibold">
 				{phase === 2 ? 'Движение денег' : 'Выписка по расчётному счёту'}
 			</p>
-			<p class="mt-0.5 text-sm text-ink-3">
+			<p class="mt-1 text-[0.82rem] text-ink-3">
 				март, {phase === 2 ? 'по статьям' : '8 операций'}
 			</p>
 		</div>
 		<p
-			class="flex shrink-0 items-center gap-2 rounded-full bg-paper px-2.5 py-1 text-[0.8rem] text-ink-2"
+			class="mt-0.5 flex shrink-0 items-center gap-2 rounded-full bg-porcelain px-2.5 py-1 text-[0.78rem] text-ink-2"
 			aria-live="polite"
 		>
 			<span
 				class="size-1.5 rounded-full transition-colors duration-300"
 				class:bg-signal={phase === 0}
-				class:bg-[#c99a3e]={phase === 1}
+				class:bg-champagne={phase === 1}
 				class:bg-ink={phase === 2}
 			></span>
 			{status}
@@ -189,7 +189,7 @@
 		{/each}
 	</ul>
 
-	<div class="flex items-center justify-between gap-3 border-t border-line-2 px-4 py-3 sm:px-5">
+	<div class="flex items-center justify-between gap-3 border-t border-line-2 px-4 py-3 sm:px-6">
 		<p class="text-[0.8rem] text-ink-3">Пример с условными цифрами</p>
 		{#if phase === 2}
 			<button type="button" class="ctl" onclick={reset}>Вернуть выписку</button>
@@ -208,7 +208,7 @@
 		gap: 0.75rem;
 		height: 44px;
 		padding: 0 0.6rem;
-		border-radius: 8px;
+		border-radius: 2px;
 		font-size: 0.92rem;
 	}
 
@@ -281,7 +281,7 @@
 	.ctl {
 		min-height: 2.25rem;
 		padding: 0 0.9rem;
-		border-radius: 999px;
+		border-radius: 3px;
 		border: 1px solid var(--color-line);
 		font-size: 0.85rem;
 		font-weight: 500;

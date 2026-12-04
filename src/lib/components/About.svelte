@@ -1,55 +1,70 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
+	import { onMount } from 'svelte';
+
 	const principles = [
-		{ t: 'Говорю на языке собственника', d: 'Объясняю, что показывает отчёт, без бухгалтерских терминов.' },
-		{ t: 'Не ломаю то, что работает', d: 'Сначала разбираюсь, как устроен учёт сейчас, и меняю только нужное.' },
-		{ t: 'Цифры должны сходиться', d: 'ДДС, ОПиУ и баланс проверяю друг с другом, а не по отдельности.' }
+		{ t: 'Объясняю без бухгалтерских терминов', d: 'Если в отчёте есть строка, которую вы не понимаете, значит, я её плохо назвала.' },
+		{ t: 'Не ломаю то, что работает', d: 'Сначала смотрю, как устроен учёт, и меняю только то, что мешает.' },
+		{ t: 'Сверяю отчёты между собой', d: 'Остаток денег в балансе совпадает с ДДС, прибыль из ОПиУ попадает в капитал.' },
+		{ t: 'Учитываю версию программы', d: 'Что есть в ERP, может отсутствовать в УНФ. Проверяю это до того, как что-то обещать.' }
 	];
+
+	let fig: HTMLElement;
+	let shown = $state(false);
+
+	onMount(() => {
+		const io = new IntersectionObserver(
+			(e) => {
+				if (e.some((x) => x.isIntersecting)) {
+					shown = true;
+					io.disconnect();
+				}
+			},
+			{ threshold: 0.25 }
+		);
+		io.observe(fig);
+		return () => io.disconnect();
+	});
 </script>
 
-<section id="about" class="bg-linen py-20 lg:py-32">
-	<div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-12">
-		<div class="collage lg:col-span-6" aria-hidden="false">
+<section id="about" class="bg-sheet py-24 lg:py-36">
+	<div class="wrap grid gap-14 lg:grid-cols-12 lg:gap-14">
+		<div class="holder lg:col-span-5" bind:this={fig}>
+		<figure class="portrait" class:shown>
 			<img
-				class="c1"
 				src={asset('img/marina-chair-720.webp')}
 				srcset="{asset('img/marina-chair-720.webp')} 720w, {asset('img/marina-chair-1400.webp')} 1400w"
-				sizes="(min-width: 1024px) 380px, 62vw"
-				alt="Марина Новожилова в светлой студии"
+				sizes="(min-width: 1024px) 36vw, 100vw"
+				alt="Марина Новожилова в кресле, в белой блузке"
 				width="720"
 				height="1080"
 				loading="lazy"
 			/>
-			<img
-				class="c2"
-				src={asset('img/marina-red-720.webp')}
-				sizes="(min-width: 1024px) 240px, 38vw"
-				alt="Марина Новожилова в красной блузке"
-				width="720"
-				height="1080"
-				loading="lazy"
-			/>
+		</figure>
 		</div>
 
-		<div class="lg:col-span-6 lg:pt-6">
-			<h2 class="h2">Меня зовут Марина Новожилова</h2>
-			<div class="mt-6 max-w-[34rem] space-y-4 text-[1.0625rem] leading-relaxed text-ink-2 lg:text-[1.125rem]">
+		<div class="lg:col-span-7 lg:pt-4">
+			<h2 class="display">Марина Новожилова</h2>
+			<p class="serif mt-8 max-w-[34rem] text-[1.75rem] leading-[1.2] font-medium text-ink lg:text-[2.15rem]">
+				Настраиваю 1С так, чтобы собственник сам понимал свои цифры.
+			</p>
+			<div class="mt-8 max-w-[34rem] space-y-4 text-ink-2 lg:text-[1.1rem]">
 				<p>
-					Я&nbsp;настраиваю управленческий учёт в&nbsp;1С для бизнеса, которому мало бухгалтерской
-					отчётности. Собственнику нужно понимать, сколько он&nbsp;заработал, где деньги и&nbsp;что
-					будет через месяц. Это можно увидеть в&nbsp;той&nbsp;1С, которая у&nbsp;вас уже есть.
+					Бухгалтерская отчётность нужна налоговой. Собственнику нужны другие ответы: сколько заработали
+					в&nbsp;прошлом месяце, где сейчас деньги, хватит ли их в&nbsp;следующем. Всё это можно получить
+					из&nbsp;1С, которая у&nbsp;вас уже стоит.
 				</p>
 				<p>
-					Работаю на&nbsp;стыке учёта и&nbsp;программы: понимаю, что должен показывать отчёт, и&nbsp;знаю,
-					как добиться этого в&nbsp;конкретной конфигурации.
+					Я&nbsp;разбираюсь и&nbsp;в&nbsp;управленческом учёте, и&nbsp;в&nbsp;самой программе. Поэтому ещё до&nbsp;начала
+					работы вижу, какой отчёт получится настроить, а&nbsp;какой придётся дорабатывать.
 				</p>
 			</div>
 
-			<ul class="mt-10 grid gap-px overflow-hidden rounded-[14px] bg-ink/10">
+			<ul class="mt-12 grid gap-x-10 sm:grid-cols-2">
 				{#each principles as p}
-					<li class="bg-linen py-4 sm:bg-[#efe8de] sm:px-5">
-						<p class="font-semibold">{p.t}</p>
-						<p class="mt-1 text-ink-2">{p.d}</p>
+					<li class="border-t border-line py-5">
+						<p class="font-[500]">{p.t}</p>
+						<p class="mt-1.5 text-[0.96rem] text-ink-2">{p.d}</p>
 					</li>
 				{/each}
 			</ul>
@@ -58,37 +73,47 @@
 </section>
 
 <style>
-	.collage {
-		position: relative;
-		padding-right: 22%;
-		padding-bottom: 14%;
-	}
-
-	.collage img {
-		display: block;
-		border-radius: 16px;
-		object-fit: cover;
-	}
-
-	.c1 {
-		width: 100%;
+	.portrait {
+		margin: 0;
+		overflow: hidden;
+		border-radius: 3px;
 		aspect-ratio: 4 / 5;
+		background: #e6e4e1;
+		clip-path: inset(0 0 0 0);
+	}
+
+	.portrait img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 		object-position: 50% 20%;
 	}
 
-	.c2 {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		width: 42%;
-		aspect-ratio: 3 / 4;
-		object-position: 50% 10%;
-		box-shadow: 0 0 0 6px var(--color-linen);
+	@media (min-width: 1024px) {
+		.portrait {
+			aspect-ratio: 3 / 4.1;
+		}
+		.holder {
+			position: sticky;
+			top: 7rem;
+			align-self: start;
+		}
 	}
 
-	@media (min-width: 1024px) {
-		.collage {
-			max-width: 34rem;
+	@media (prefers-reduced-motion: no-preference) {
+		.portrait {
+			clip-path: inset(100% 0 0 0);
+			transition: clip-path 1300ms var(--ease-cinema);
+		}
+		.portrait img {
+			scale: 1.1;
+			transition: scale 1800ms var(--ease-out-soft);
+		}
+		.portrait.shown {
+			clip-path: inset(0 0 0 0);
+		}
+		.portrait.shown img {
+			scale: 1;
 		}
 	}
 </style>

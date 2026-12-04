@@ -1,39 +1,39 @@
 <script lang="ts">
 	const faq = [
 		{
-			q: 'У меня отраслевая 1С. Вы с такой работаете?',
-			a: 'Да. Отраслевые решения построены на базе типовых конфигураций, и механизмы отчётов в них похожи. Перед началом смотрю, что именно есть в вашей версии.'
+			q: 'У меня отраслевая 1С. Вы с ней работаете?',
+			a: 'Да. Отраслевые решения сделаны на основе типовых конфигураций, механизмы отчётов в них те же. Перед началом всё равно смотрю, что есть в вашей версии.'
 		},
 		{
-			q: 'Обязательно ли привлекать программиста?',
-			a: 'Часто нет: многое настраивается средствами самой программы. Если без доработки не обойтись, напишу техническое задание, а по желанию возьму на себя и общение с программистом.'
+			q: 'Без программиста можно обойтись?',
+			a: 'Часто да: многое настраивается в самой программе. Если нужна доработка, напишу техническое задание. Общение с программистом могу взять на себя, это оплачивается отдельно.'
 		},
 		{
-			q: 'Можно сделать отчёт в нескольких вариантах?',
-			a: 'Да. Обычно делаю короткую версию для собственника и подробную для финансиста или бухгалтера. Можно добавить разрезы по направлениям, проектам или точкам продаж.'
+			q: 'Можно сделать несколько вариантов одного отчёта?',
+			a: 'Да. Обычно это короткая версия для собственника и подробная для финансиста. Можно добавить разрез по направлениям, проектам или точкам продаж.'
 		},
 		{
-			q: 'У нас бардак в справочниках. С этого и начнём?',
-			a: 'Именно с этого. Наведу порядок в номенклатуре, статьях доходов и расходов и статьях движения денег, иначе отчёты не будут сходиться.'
+			q: 'В справочниках хаос. С этого начнём?',
+			a: 'С этого. Номенклатура, статьи доходов и расходов, статьи движения денег. Пока в них беспорядок, отчёты не сойдутся.'
 		},
 		{
 			q: 'Сколько стоит работа?',
-			a: 'Зависит от конфигурации, объёма данных и того, какие отчёты нужны. Расскажите о задаче, и я назову стоимость. Общение с программистом оплачивается отдельно.'
+			a: 'Зависит от конфигурации, объёма данных и того, какие отчёты нужны. Опишите задачу, и я назову цену.'
 		}
 	];
 </script>
 
-<section id="faq" class="py-20 lg:py-32">
-	<div class="wrap grid gap-10 lg:grid-cols-12">
-		<h2 class="h2 lg:col-span-4">Частые вопросы</h2>
+<section id="faq" class="bg-porcelain py-24 lg:py-36">
+	<div class="wrap grid gap-12 lg:grid-cols-12">
+		<h2 class="display lg:col-span-4">Вопросы</h2>
 		<div class="lg:col-span-8">
 			{#each faq as f}
 				<details class="qa">
 					<summary>
-						<span>{f.q}</span>
+						<span class="serif">{f.q}</span>
 						<span class="pm" aria-hidden="true"></span>
 					</summary>
-					<p class="pb-6 pr-10 text-ink-2">{f.a}</p>
+					<p class="max-w-[40rem] pr-12 pb-7 text-ink-2">{f.a}</p>
 				</details>
 			{/each}
 		</div>
@@ -54,13 +54,13 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1.5rem;
-		min-height: 4.25rem;
-		padding: 1rem 0;
+		min-height: 5rem;
+		padding: 1.1rem 0;
 		cursor: pointer;
 		list-style: none;
-		font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+		font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem);
 		font-weight: 500;
-		line-height: 1.35;
+		line-height: 1.2;
 	}
 
 	summary::-webkit-details-marker {
@@ -70,8 +70,8 @@
 	.pm {
 		position: relative;
 		flex-shrink: 0;
-		width: 2rem;
-		height: 2rem;
+		width: 2.25rem;
+		height: 2.25rem;
 		border-radius: 999px;
 		border: 1px solid var(--color-line);
 		transition: border-color 150ms ease-out;
@@ -83,11 +83,11 @@
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		width: 10px;
+		width: 11px;
 		height: 1.5px;
-		margin: -0.75px 0 0 -5px;
+		margin: -0.75px 0 0 -5.5px;
 		background: var(--color-ink);
-		transition: rotate 200ms cubic-bezier(0.2, 0, 0, 1);
+		transition: rotate 250ms cubic-bezier(0.2, 0, 0, 1);
 	}
 
 	.pm::after {
@@ -108,7 +108,7 @@
 		block-size: 0;
 		overflow-y: clip;
 		transition-property: block-size, content-visibility;
-		transition-duration: 250ms;
+		transition-duration: 300ms;
 		transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 		transition-behavior: allow-discrete;
 	}

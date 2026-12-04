@@ -11,7 +11,7 @@ export const nav = [
 	{ href: '#reports', label: 'Отчёты' },
 	{ href: '#systems', label: 'Какие 1С' },
 	{ href: '#directories', label: 'Справочники' },
-	{ href: '#programmer', label: 'ТЗ для программиста' },
+	{ href: '#programmer', label: 'ТЗ программисту' },
 	{ href: '#about', label: 'Обо мне' }
 ];
 

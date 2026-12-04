@@ -7,24 +7,26 @@
 	import Directories from '#lib/components/Directories.svelte';
 	import Programmer from '#lib/components/Programmer.svelte';
 	import Process from '#lib/components/Process.svelte';
+	import ImageBand from '#lib/components/ImageBand.svelte';
 	import About from '#lib/components/About.svelte';
 	import Faq from '#lib/components/Faq.svelte';
 	import Contact from '#lib/components/Contact.svelte';
 </script>
 
 <svelte:head>
-	<title>Марина Новожилова — управленческая отчётность в 1С</title>
+	<title>Управленческая отчётность в 1С | Марина Новожилова</title>
 	<meta
 		name="description"
-		content="Настройка ДДС, отчёта о прибылях и убытках и управленческого баланса в любой 1С: УНФ, УТ, КА, ERP и отраслевых решениях. Справочники под управленческий учёт, ТЗ для программиста 1С."
+		content="Настройка отчётов ДДС, ОПиУ и управленческого баланса в 1С: УНФ, УТ, КА, ERP и отраслевые конфигурации. Справочники под управленческий учёт, ТЗ для программиста 1С."
 	/>
-	<meta property="og:title" content="Марина Новожилова — управленческая отчётность в 1С" />
+	<meta property="og:title" content="Управленческая отчётность в 1С | Марина Новожилова" />
 	<meta property="og:description" content="ДДС, ОПиУ и управленческий баланс в вашей 1С. Справочники, версии отчётов, ТЗ для программиста." />
 	<meta property="og:image" content={asset('img/marina-hero-1400.webp')} />
 	<meta property="og:locale" content="ru_RU" />
+	<meta name="theme-color" content="#0d1424" />
 </svelte:head>
 
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[3px] focus:bg-claret focus:px-4 focus:py-2 focus:text-white">
 	Перейти к содержанию
 </a>
 
@@ -36,6 +38,7 @@
 	<Directories />
 	<Programmer />
 	<Process />
+	<ImageBand />
 	<About />
 	<Faq />
 </main>
