@@ -15,7 +15,7 @@
 	let status = $state('');
 
 	const message = $derived.by(() => {
-		const parts = ['Здравствуйте, Марина!'];
+		const parts = ['Здравствуйте, Мария!'];
 		if (config === 'Не знаю') parts.push('Какая у нас конфигурация 1С, не знаю.');
 		else if (config === 'Отраслевая') parts.push('У нас отраслевая конфигурация 1С.');
 		else if (config) parts.push(`У нас 1С ${config}.`);

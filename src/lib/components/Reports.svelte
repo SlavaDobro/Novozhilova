@@ -27,7 +27,7 @@
 		{ href: '#versions', title: 'Один отчёт, три версии' },
 		{ href: '#brief', title: 'ТЗ для программиста' },
 		{ href: '#process', title: 'Четыре шага работы' },
-		{ href: '#about', title: 'Интервью с Мариной' },
+		{ href: '#about', title: 'Интервью с Марией' },
 		{ href: '#contact', title: 'Как связаться' }
 	];
 </script>
