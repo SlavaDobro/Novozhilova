@@ -63,11 +63,19 @@
 		</div>
 
 		<div class="qa">
-			{#each qa as item (item.q)}
+			{#each qa as item, i (item.q)}
 				<div class="pair">
 					<h3 class="q serif">{item.q}</h3>
 					<p class="a">{item.a}</p>
 				</div>
+				{#if i === 1}
+					<!-- вынос цитаты, как в журнальном интервью: фраза из первого ответа крупно -->
+					<figure class="pull">
+						<blockquote>
+							<p>Пока справочники заведены как попало, отчётом пользоваться не&nbsp;получится.</p>
+						</blockquote>
+					</figure>
+				{/if}
 			{/each}
 		</div>
 	</div>
@@ -132,6 +140,29 @@
 
 	.pair:first-child {
 		border-top: 1.5px solid var(--color-ink);
+	}
+
+	.pull {
+		margin: 0.75rem 0 2rem;
+		padding: 0.25rem 0 0.25rem clamp(1rem, 3vw, 2.5rem);
+		border-inline-start: 4px solid var(--color-red);
+	}
+
+	.pull p {
+		font-family: var(--font-serif);
+		font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.625rem);
+		line-height: 1.12;
+		color: var(--color-red-deep);
+		max-width: 22ch;
+		text-wrap: balance;
+	}
+
+	.pull p::before {
+		content: '«';
+	}
+
+	.pull p::after {
+		content: '»';
 	}
 
 	.q {

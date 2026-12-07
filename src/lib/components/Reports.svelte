@@ -19,10 +19,22 @@
 			check: 'Актив и пассив равны до рубля.'
 		}
 	];
+
+	// содержание номера: разделы сайта как полосы журнала, по порядку
+	const toc = [
+		{ href: '#systems', title: 'Конфигурации 1С' },
+		{ href: '#directories', title: 'Справочники и «Прочее»' },
+		{ href: '#versions', title: 'Один отчёт, три версии' },
+		{ href: '#brief', title: 'ТЗ для программиста' },
+		{ href: '#process', title: 'Четыре шага работы' },
+		{ href: '#about', title: 'Интервью с Мариной' },
+		{ href: '#contact', title: 'Как связаться' }
+	];
 </script>
 
 <section id="reports" class="reports">
 	<div class="wrap">
+		<div class="top">
 		<div class="head">
 			<p class="rubric">Отчёты</p>
 			<h2 class="headline">Три отчёта, по&nbsp;которым видно бизнес</h2>
@@ -30,6 +42,22 @@
 				Данные для них уже есть в&nbsp;вашей 1С: документы, платежи, остатки. Я&nbsp;настраиваю отчёты так, чтобы
 				остаток денег совпадал с&nbsp;выпиской из&nbsp;банка и&nbsp;прибыль в&nbsp;ОПиУ сходилась с&nbsp;балансом.
 			</p>
+		</div>
+
+		<nav class="toc" aria-labelledby="toc-title">
+			<p id="toc-title" class="toc-title serif">В&nbsp;этом номере</p>
+			<ol>
+				{#each toc as t, i (t.href)}
+					<li>
+						<a href={t.href}>
+							<span class="t">{t.title}</span>
+							<span class="dots" aria-hidden="true"></span>
+							<span class="pg num">{String(i + 3).padStart(2, '0')}</span>
+						</a>
+					</li>
+				{/each}
+			</ol>
+		</nav>
 		</div>
 
 		<div class="cols">
@@ -73,8 +101,71 @@
 		padding-block: var(--space-section);
 	}
 
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
+		gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+		align-items: end;
+	}
+
 	.head {
 		max-width: 52rem;
+	}
+
+	/* содержание номера с отточием до номера полосы */
+	.toc {
+		border-top: 4px solid var(--color-ink);
+		padding-top: 0.85rem;
+	}
+
+	.toc-title {
+		font-size: 1.375rem;
+		line-height: 1.15;
+	}
+
+	.toc ol {
+		list-style: none;
+		padding: 0;
+		margin: 0.6rem 0 0;
+	}
+
+	.toc a {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		padding-block: 0.4rem;
+		text-decoration: none;
+		color: var(--color-ink);
+		font-size: 0.9375rem;
+	}
+
+	.toc .dots {
+		flex: 1;
+		min-width: 1rem;
+		border-bottom: 1.5px dotted var(--color-ink-2);
+		translate: 0 -0.25em;
+	}
+
+	.toc .pg {
+		font-weight: 600;
+		color: var(--color-red-deep);
+	}
+
+	@media (hover: hover) {
+		.toc a:hover .t {
+			text-decoration: underline;
+			text-decoration-color: var(--color-red);
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	@media (max-width: 899px) {
+		.top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.toc {
+			max-width: 26rem;
+		}
 	}
 
 	.lead {

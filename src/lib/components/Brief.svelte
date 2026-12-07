@@ -195,14 +195,13 @@
 		text-align: right;
 	}
 
-	/* переписка лежит поверх нижнего края листа задания */
+	/* переписка под листом задания: вопросы программиста идут Марине */
 	.chat {
 		position: relative;
 		width: min(100%, 26rem);
-		margin-top: -2.5rem;
+		margin-top: 1.75rem;
 		display: grid;
 		gap: 0.6rem;
-		translate: -1.5rem 0;
 	}
 
 	.msg {
@@ -246,9 +245,7 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.chat {
-			translate: none;
 			width: min(100%, 24rem);
-			margin-top: -1.75rem;
 		}
 		.doc {
 			width: min(88%, 24rem);

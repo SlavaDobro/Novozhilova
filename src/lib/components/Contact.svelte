@@ -78,9 +78,9 @@
 	}
 
 	.direct {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, max-content));
-		gap: 1.5rem clamp(2rem, 5vw, 5rem);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem clamp(2rem, 5vw, 4rem);
 		margin: clamp(3rem, 6vw, 4.5rem) 0 0;
 	}
 
@@ -136,7 +136,7 @@
 
 	@media (max-width: 639px) {
 		.direct {
-			grid-template-columns: minmax(0, 1fr);
+			flex-direction: column;
 		}
 		.actions .btn {
 			width: 100%;

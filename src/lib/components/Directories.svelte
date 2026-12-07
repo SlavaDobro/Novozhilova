@@ -116,12 +116,23 @@
 		margin-top: 2.25rem;
 		columns: 2;
 		column-gap: 2.5rem;
+		column-rule: 1px solid var(--color-line);
 		max-width: 48rem;
 		color: var(--color-ink-2);
 	}
 
 	.body p {
 		break-inside: avoid;
+	}
+
+	/* буквица, как в начале журнальной статьи */
+	.body p:first-child::first-letter {
+		float: inline-start;
+		font-family: var(--font-serif);
+		font-size: 3.6em;
+		line-height: 0.82;
+		padding: 0.08em 0.1em 0 0;
+		color: var(--color-red);
 	}
 
 	.body p + p {
