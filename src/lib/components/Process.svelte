@@ -1,9 +1,28 @@
 <script lang="ts">
+	import { inview } from '#lib/motion.js';
+
+	// маршрут: у каждой остановки то, что клиент получает на выходе
 	const steps = [
-		{ title: 'Знакомство', text: 'Созваниваемся, вы рассказываете, какая у вас 1С и какие отчёты нужны. Если что-то уже не сходится, покажите где.' },
-		{ title: 'Разбор справочников', text: 'Смотрю номенклатуру и статьи, ищу дубли и ошибки. Новый список статей согласую с вами.' },
-		{ title: 'Настройка отчётов', text: 'Настраиваю ДДС, ОПиУ и баланс и нужные вам варианты этих отчётов.' },
-		{ title: 'Сверка и передача', text: 'Сверяем остатки с банком. Показываю, как формировать отчёты, чтобы дальше вы делали это сами.' }
+		{
+			title: 'Знакомство',
+			text: 'Созваниваемся, вы рассказываете, какая у вас 1С и какие отчёты нужны. Если что-то уже не сходится, покажите где.',
+			result: 'Понятно, что настраиваем и сколько это стоит'
+		},
+		{
+			title: 'Разбор справочников',
+			text: 'Смотрю номенклатуру и статьи, ищу дубли и ошибки. Новый список статей согласую с вами.',
+			result: 'Список статей, который вы утвердили'
+		},
+		{
+			title: 'Настройка отчётов',
+			text: 'Настраиваю ДДС, ОПиУ и баланс и нужные вам варианты этих отчётов.',
+			result: 'Отчёты и их версии в вашей базе'
+		},
+		{
+			title: 'Сверка и передача',
+			text: 'Сверяем остатки с банком. Показываю, как формировать отчёты, чтобы дальше вы делали это сами.',
+			result: 'Остаток в ДДС совпадает с выпиской'
+		}
 	];
 
 	const needed = [
@@ -19,12 +38,14 @@
 		<p class="rubric">Как идёт работа</p>
 		<h2 class="headline">Четыре шага от&nbsp;первого звонка до&nbsp;готовых отчётов</h2>
 
-		<ol class="steps">
+		<!-- маршрут: одна линия через все этапы, на остановках то, что вы получаете -->
+		<ol class="route" use:inview={0.3}>
 			{#each steps as s, i (s.title)}
-				<li>
-					<span class="n serif" aria-hidden="true">{i + 1}</span>
+				<li class="stop" class:last={i === steps.length - 1} style="--i: {i}">
+					<span class="node" aria-hidden="true"></span>
 					<h3>{s.title}</h3>
-					<p>{s.text}</p>
+					<p class="text">{s.text}</p>
+					<p class="result"><span class="result-label">На выходе</span>{s.result}</p>
 				</li>
 			{/each}
 		</ol>
@@ -49,37 +70,108 @@
 		max-width: 18ch;
 	}
 
-	.steps {
+	.route {
+		position: relative;
 		list-style: none;
 		padding: 0;
 		margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+		--gap: clamp(1.25rem, 3vw, 2.75rem);
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 2.5rem clamp(1.25rem, 3vw, 2.75rem);
+		gap: 0 var(--gap);
 	}
 
-	.n {
-		display: block;
-		font-size: clamp(3.5rem, 2rem + 3.5vw, 5.5rem);
-		line-height: 1;
-		color: var(--color-red);
+	/* строки подсетки: остановка, заголовок, текст, итог стоят на одной высоте во всех колонках */
+	.stop {
+		position: relative;
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		align-content: start;
 	}
 
-	.steps h3 {
+	/* отрезок линии от этой остановки до следующей; у финиша его нет */
+	.stop:not(.last)::before {
+		content: '';
+		position: absolute;
+		top: 0.6875rem;
+		left: 0.6875rem;
+		width: calc(100% + var(--gap));
+		height: 3px;
+		margin-top: -1.5px;
+		background: var(--color-ink);
+		transform-origin: left center;
+	}
+
+	/* остановка: кольцо на линии; финиш закрашен красным */
+	.node {
+		position: relative;
+		z-index: 1;
+		width: 1.375rem;
+		height: 1.375rem;
+		border: 3px solid var(--color-ink);
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	.last .node {
+		border-color: var(--color-red);
+		background: var(--color-red);
+		box-shadow: inset 0 0 0 3px #fff;
+	}
+
+	.stop h3 {
 		margin-top: 1.25rem;
-		font-size: 1.25rem;
-		font-weight: 600;
-		line-height: 1.25;
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 1.15rem + 0.8vw, 1.875rem);
+		font-weight: 400;
+		line-height: 1.1;
 	}
 
-	.steps p {
-		margin-top: 0.5rem;
+	.text {
+		margin-top: 0.6rem;
 		color: var(--color-ink-2);
 	}
 
-	.steps li {
-		border-top: 1.5px solid var(--color-ink);
-		padding-top: 1rem;
+	/* итог этапа прижат к низу, чтобы итоги стояли на одной линии */
+	.result {
+		padding-top: 1.25rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.result-label {
+		display: block;
+		margin-bottom: 0.3rem;
+		padding-top: 0.75rem;
+		border-top: 1px dashed var(--color-ink-2);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--color-red-deep);
+	}
+
+	/* линия прорисовывается слева направо, остановки загораются по очереди */
+	@media (prefers-reduced-motion: no-preference) {
+		.stop::before {
+			transform: scaleX(0);
+			transition: transform 0.5s var(--ease-out-soft);
+			transition-delay: calc(var(--i) * 0.25s + 0.2s);
+		}
+		.node {
+			scale: 0.4;
+			opacity: 0;
+			transition:
+				scale 0.35s var(--ease-out-soft),
+				opacity 0.35s var(--ease-out-soft);
+			transition-delay: calc(var(--i) * 0.25s + 0.1s);
+		}
+		.route:global(.on) .stop::before {
+			transform: none;
+		}
+		.route:global(.on) .node {
+			scale: 1;
+			opacity: 1;
+		}
 	}
 
 	/* полоса внизу разворота: список того, что подготовить до первого звонка */
@@ -125,34 +217,54 @@
 		background: var(--color-red);
 	}
 
+	/* уже 1024px маршрут становится вертикальным: линия слева, остановки сверху вниз */
 	@media (max-width: 1023px) {
-		.steps {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.route {
+			grid-template-columns: minmax(0, 1fr);
+			padding-inline-start: 2.5rem;
+		}
+		.stop {
+			display: block;
+			grid-row: auto;
+			padding-bottom: 2.25rem;
+		}
+		.stop:not(.last)::before {
+			top: 1rem;
+			left: -1.9375rem;
+			width: 3px;
+			height: 100%;
+			margin-top: 0;
+			transform-origin: center top;
+		}
+		.node {
+			position: absolute;
+			left: -2.5rem;
+			top: 0.35rem;
+		}
+		.stop h3 {
+			margin-top: 0;
+		}
+		.result {
+			margin-top: 0;
+			max-width: 34rem;
+		}
+		.text {
+			max-width: 40rem;
 		}
 		.needed {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	@media (max-width: 599px) {
-		.steps {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 2rem;
+	@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+		.stop::before {
+			transform: scaleY(0);
 		}
+	}
+
+	@media (max-width: 599px) {
 		.needed ul {
 			grid-template-columns: minmax(0, 1fr);
-		}
-		.steps li {
-			display: grid;
-			grid-template-columns: 3.25rem minmax(0, 1fr);
-			column-gap: 1rem;
-		}
-		.n {
-			grid-row: span 2;
-			font-size: 3rem;
-		}
-		.steps h3 {
-			margin-top: 0.4rem;
 		}
 	}
 </style>
