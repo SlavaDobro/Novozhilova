@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { contacts } from '#lib/site.js';
+	import Coupon from './Coupon.svelte';
 	const year = new Date().getFullYear();
 </script>
 
 <footer id="contact" class="contact on-red">
 	<div class="wrap">
+		<div class="top">
+		<div class="left">
 		<p class="rubric">Связаться</p>
 		<h2 class="title serif">Расскажите, какая у&nbsp;вас 1С и&nbsp;что не&nbsp;сходится</h2>
 		<p class="lead">Отвечу, можно&nbsp;ли это настроить и&nbsp;с&nbsp;чего начать.</p>
@@ -28,6 +31,10 @@
 				<dd><a href={contacts.telegram} target="_blank" rel="noopener">{contacts.telegramLabel}<span class="sr-only"> (в новой вкладке)</span></a></dd>
 			</div>
 		</dl>
+		</div>
+
+		<Coupon />
+		</div>
 
 		<div class="base">
 			<span class="sign serif" aria-hidden="true">Новожилова</span>
@@ -40,13 +47,20 @@
 	.contact {
 		background: var(--color-red);
 		color: #fff;
-		padding-top: clamp(5rem, 10vw, 9rem);
+		padding-top: var(--space-section);
 		padding-bottom: 2rem;
+	}
+
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(20rem, 33rem);
+		gap: 3rem clamp(2.5rem, 6vw, 6rem);
+		align-items: start;
 	}
 
 	.title {
 		margin-top: 1rem;
-		font-size: clamp(2.5rem, 1.3rem + 4.6vw, 6rem);
+		font-size: clamp(2.5rem, 1.3rem + 3.6vw, 5.25rem);
 		line-height: 1;
 		letter-spacing: -0.01em;
 		max-width: 15ch;
@@ -108,6 +122,16 @@
 	.sign {
 		font-size: 1.75rem;
 		line-height: 1;
+	}
+
+	@media (max-width: 1023px) {
+		.top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.top > :global(.coupon) {
+			max-width: 34rem;
+			margin-inline: 0.5rem;
+		}
 	}
 
 	@media (max-width: 639px) {

@@ -38,7 +38,7 @@
 
 <style>
 	.proof {
-		padding-block: clamp(5rem, 10vw, 9rem);
+		padding-block: var(--space-section);
 	}
 
 	.cases,

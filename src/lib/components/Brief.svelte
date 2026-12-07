@@ -4,6 +4,16 @@
 		'Из каких данных и по каким правилам считать',
 		'Как проверить результат на ваших цифрах'
 	];
+
+	// так выглядит работа с программистом: вопросы приходят Марине, а не владельцу бизнеса
+	const chat = [
+		{ from: 'Программист', me: false, text: 'Направление брать из номенклатуры или из договора?' },
+		{
+			from: 'Марина',
+			me: true,
+			text: 'Из карточки номенклатуры, как в пункте 2. Если поле пустое, показываем такие продажи отдельной строкой «Без направления».'
+		}
+	];
 </script>
 
 <section id="brief" class="brief on-red">
@@ -31,6 +41,7 @@
 			<p class="price">ТЗ и&nbsp;работа с&nbsp;программистом оплачиваются отдельно от&nbsp;настройки отчётов.</p>
 		</div>
 
+		<div class="side">
 		<!-- лист задания: не копия реального документа, а схема того, как оно выглядит -->
 		<figure class="doc" aria-hidden="true">
 			<div class="page">
@@ -50,6 +61,15 @@
 				<p class="doc-p">Итог по выручке совпадает с ОПиУ за тот же период.</p>
 			</div>
 		</figure>
+
+		<div class="chat" role="group" aria-label="Пример переписки с программистом">
+			{#each chat as m (m.from)}
+				<div class="msg" class:me={m.me}>
+					<p class="bubble"><span class="from">{m.from}</span>{m.text}</p>
+				</div>
+			{/each}
+		</div>
+		</div>
 	</div>
 </section>
 
@@ -57,7 +77,7 @@
 	.brief {
 		background: var(--color-red);
 		color: #fff;
-		padding-block: clamp(5rem, 10vw, 9rem);
+		padding-block: var(--space-section);
 		overflow: hidden;
 	}
 
@@ -117,9 +137,13 @@
 		font-weight: 500;
 	}
 
+	.side {
+		display: grid;
+		justify-items: center;
+	}
+
 	.doc {
 		margin: 0;
-		justify-self: center;
 		width: min(100%, 26rem);
 		rotate: 2.5deg;
 	}
@@ -171,9 +195,60 @@
 		text-align: right;
 	}
 
+	/* переписка лежит поверх нижнего края листа задания */
+	.chat {
+		position: relative;
+		width: min(100%, 26rem);
+		margin-top: -2.5rem;
+		display: grid;
+		gap: 0.6rem;
+		translate: -1.5rem 0;
+	}
+
+	.msg {
+		max-width: 85%;
+	}
+
+	.msg.me {
+		justify-self: end;
+	}
+
+	.from {
+		display: block;
+		margin-bottom: 0.2rem;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: #ffb3b6;
+	}
+
+	.me .from {
+		color: var(--color-red-deep);
+	}
+
+	.bubble {
+		padding: 0.7rem 0.95rem;
+		border-radius: 1rem 1rem 1rem 0.25rem;
+		background: var(--color-ink);
+		color: #fff;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+		box-shadow: 0 14px 30px -18px rgb(40 0 0 / 0.7);
+	}
+
+	.me .bubble {
+		border-radius: 1rem 1rem 0.25rem 1rem;
+		background: #fff;
+		color: var(--color-ink);
+	}
+
 	@media (max-width: 899px) {
 		.grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.chat {
+			translate: none;
+			width: min(100%, 24rem);
+			margin-top: -1.75rem;
 		}
 		.doc {
 			width: min(88%, 24rem);

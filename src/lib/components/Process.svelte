@@ -5,6 +5,13 @@
 		{ title: 'Настройка отчётов', text: 'Настраиваю ДДС, ОПиУ и баланс и нужные вам варианты этих отчётов.' },
 		{ title: 'Сверка и передача', text: 'Сверяем остатки с банком. Показываю, как формировать отчёты, чтобы дальше вы делали это сами.' }
 	];
+
+	const needed = [
+		'Доступ к базе 1С',
+		'Банковские выписки за период сверки',
+		'Человек, который знает, как сейчас вносятся платежи',
+		'Отчёты, которые вы уже смотрите, если они есть'
+	];
 </script>
 
 <section id="process" class="process">
@@ -21,12 +28,21 @@
 				</li>
 			{/each}
 		</ol>
+
+		<div class="needed">
+			<h3 class="needed-title serif">Что понадобится от&nbsp;вас</h3>
+			<ul>
+				{#each needed as line (line)}
+					<li>{line}</li>
+				{/each}
+			</ul>
+		</div>
 	</div>
 </section>
 
 <style>
 	.process {
-		padding-block: clamp(5rem, 10vw, 9rem);
+		padding-block: var(--space-section);
 	}
 
 	.headline {
@@ -42,11 +58,6 @@
 		gap: 2.5rem clamp(1.25rem, 3vw, 2.75rem);
 	}
 
-	li {
-		border-top: 1.5px solid var(--color-ink);
-		padding-top: 1rem;
-	}
-
 	.n {
 		display: block;
 		font-size: clamp(3.5rem, 2rem + 3.5vw, 5.5rem);
@@ -54,21 +65,72 @@
 		color: var(--color-red);
 	}
 
-	h3 {
+	.steps h3 {
 		margin-top: 1.25rem;
 		font-size: 1.25rem;
 		font-weight: 600;
 		line-height: 1.25;
 	}
 
-	p {
+	.steps p {
 		margin-top: 0.5rem;
 		color: var(--color-ink-2);
+	}
+
+	.steps li {
+		border-top: 1.5px solid var(--color-ink);
+		padding-top: 1rem;
+	}
+
+	/* полоса внизу разворота: список того, что подготовить до первого звонка */
+	.needed {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+		gap: 1rem clamp(1.25rem, 3vw, 2.75rem);
+		align-items: start;
+		margin-top: clamp(3rem, 6vw, 4.5rem);
+		padding: clamp(1.5rem, 3vw, 2.25rem);
+		/* тёмная плашка: следующий разворот кирпичный, так полоса не сливается с ним */
+		background: var(--color-ink);
+		color: #fff;
+	}
+
+	.needed-title {
+		font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	.needed ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem 2rem;
+	}
+
+	.needed li {
+		position: relative;
+		padding-left: 1.4rem;
+	}
+
+	.needed li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.55em;
+		width: 0.55rem;
+		height: 0.55rem;
+		background: var(--color-red);
 	}
 
 	@media (max-width: 1023px) {
 		.steps {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.needed {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
@@ -77,7 +139,10 @@
 			grid-template-columns: minmax(0, 1fr);
 			gap: 2rem;
 		}
-		li {
+		.needed ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.steps li {
 			display: grid;
 			grid-template-columns: 3.25rem minmax(0, 1fr);
 			column-gap: 1rem;
@@ -86,7 +151,7 @@
 			grid-row: span 2;
 			font-size: 3rem;
 		}
-		h3 {
+		.steps h3 {
 			margin-top: 0.4rem;
 		}
 	}

@@ -7,6 +7,9 @@
 		{ name: 'Статьи доходов и расходов', text: 'Каждая операция попадает в свою строку ОПиУ.' },
 		{ name: 'Статьи движения денег', text: 'Платёж из банковской выписки сразу получает статью, и в конце месяца ничего не приходится разносить вручную.' }
 	];
+
+	// так обычно выглядит справочник статей до наведения порядка
+	const dupes = ['Прочие расходы', 'Расходы прочие', 'Хоз. нужды', 'Хознужды'];
 </script>
 
 <section id="directories" class="spread">
@@ -38,7 +41,8 @@
 			</dl>
 		</div>
 
-		<figure class="side">
+		<div class="side">
+		<figure class="photo">
 			<img
 				src={asset('img/marina-red-720.webp')}
 				srcset="{asset('img/marina-red-720.webp')} 720w, {asset('img/marina-red-1400.webp')} 1400w"
@@ -49,12 +53,25 @@
 				loading="lazy"
 			/>
 		</figure>
+
+		<div class="example" use:inview={0.6}>
+			<p class="ex-title">Пример из справочника статей</p>
+			<p class="ex-label">Было четыре статьи</p>
+			<ul class="dupes">
+				{#each dupes as d, i (d)}
+					<li style="--i: {i}"><del>{d}</del></li>
+				{/each}
+			</ul>
+			<p class="ex-label">Стала одна</p>
+			<p class="result serif">Хозяйственные расходы</p>
+		</div>
+		</div>
 	</div>
 </section>
 
 <style>
 	.spread {
-		padding-block: clamp(5rem, 11vw, 10rem);
+		padding-block: var(--space-section);
 	}
 
 	.grid {
@@ -133,16 +150,89 @@
 		color: var(--color-ink-2);
 	}
 
-	.side {
+	.photo {
 		margin: 0;
-		position: sticky;
-		top: 6rem;
 	}
 
-	.side img {
+	.photo img {
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+
+	/* карточка лежит на краю фото, как вклейка */
+	.example {
+		position: relative;
+		margin: -3.5rem 0 0 -2rem;
+		width: calc(100% + 1rem);
+		max-width: 22rem;
+		padding: 1.25rem 1.4rem 1.4rem;
+		background: var(--color-brick);
+	}
+
+	.ex-title {
+		font-weight: 600;
+	}
+
+	.ex-label {
+		margin-top: 0.9rem;
+		font-size: 0.8125rem;
+		color: var(--color-ink-2);
+	}
+
+	.dupes {
+		list-style: none;
+		padding: 0;
+		margin: 0.35rem 0 0;
+	}
+
+	.dupes li {
+		padding-block: 0.3rem;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.dupes del {
+		position: relative;
+		text-decoration: line-through var(--color-red) 2px;
+	}
+
+	.result {
+		margin-top: 0.35rem;
+		font-size: 1.375rem;
+		line-height: 1.15;
+		color: var(--color-red-deep);
+	}
+
+	/* дубли зачёркиваются по очереди, когда карточка в кадре; без анимации линия просто есть */
+	@media (prefers-reduced-motion: no-preference) {
+		.dupes del {
+			text-decoration: none;
+		}
+		.dupes del::after {
+			content: '';
+			position: absolute;
+			left: -2px;
+			right: -2px;
+			top: 55%;
+			height: 2px;
+			background: var(--color-red);
+			transform: scaleX(0);
+			transform-origin: left center;
+			transition: transform 0.45s var(--ease-out-soft);
+			transition-delay: calc(0.2s + var(--i) * 0.15s);
+		}
+		.example:global(.on) .dupes del::after {
+			transform: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.dupes del {
+			text-decoration: line-through;
+		}
+		.dupes del::after {
+			display: none;
+		}
 	}
 
 	@media (max-width: 899px) {
@@ -150,8 +240,11 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.side {
-			position: static;
 			max-width: 28rem;
+		}
+		.example {
+			margin: -3rem 0 0 1rem;
+			width: auto;
 		}
 		.body {
 			columns: 1;

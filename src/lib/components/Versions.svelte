@@ -1,22 +1,51 @@
 <script lang="ts">
 	import { inview } from '#lib/motion.js';
 
-	// схема листа: сколько строк и какие выделены
-	const versions = [
+	// строки листа: h — раздел, s — вложенная строка, t — итог, a — акцент; цифры сходятся между версиями
+	type Row = { label: string; value: string; kind?: 'h' | 's' | 't' | 'a' };
+
+	const versions: { who: string; text: string; title: string; big?: boolean; rows: Row[] }[] = [
 		{
 			who: 'Собственнику',
 			text: 'Итоги на одной странице: остаток денег, прибыль, кто и сколько должен.',
-			rows: [1, 0, 1, 0, 1, 2]
+			title: 'Сводка за октябрь',
+			big: true,
+			rows: [
+				{ label: 'Деньги на счетах', value: '1 294 600' },
+				{ label: 'Прибыль за месяц', value: '412 300', kind: 'a' },
+				{ label: 'Нам должны', value: '2 400 000' },
+				{ label: 'Мы должны', value: '2 830 000' }
+			]
 		},
 		{
 			who: 'Финансисту',
 			text: 'Подробно по статьям, счетам и месяцам. Из любой суммы можно открыть документ.',
-			rows: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2]
+			title: 'ДДС за октябрь',
+			rows: [
+				{ label: 'Остаток на начало', value: '842 300', kind: 'h' },
+				{ label: 'Поступления', value: '6 568 900', kind: 'h' },
+				{ label: 'От покупателей', value: '6 418 900', kind: 's' },
+				{ label: 'Возврат займа', value: '150 000', kind: 's' },
+				{ label: 'Выплаты', value: '6 116 600', kind: 'h' },
+				{ label: 'Поставщикам', value: '3 912 400', kind: 's' },
+				{ label: 'Зарплата', value: '1 286 000', kind: 's' },
+				{ label: 'Налоги', value: '512 700', kind: 's' },
+				{ label: 'Аренда', value: '240 000', kind: 's' },
+				{ label: 'Реклама', value: '165 500', kind: 's' },
+				{ label: 'Остаток на конец', value: '1 294 600', kind: 't' }
+			]
 		},
 		{
 			who: 'Руководителю направления',
 			text: 'Доходы и расходы его направления.',
-			rows: [1, 0, 0, 3, 3, 0, 0, 2]
+			title: 'Направление «Опт»',
+			rows: [
+				{ label: 'Выручка', value: '4 120 000' },
+				{ label: 'Себестоимость', value: '3 213 600' },
+				{ label: 'Маржа, 22%', value: '906 400', kind: 'a' },
+				{ label: 'Расходы направления', value: '310 000' },
+				{ label: 'Результат', value: '596 400', kind: 't' }
+			]
 		}
 	];
 </script>
@@ -33,18 +62,23 @@
 			</p>
 		</div>
 
-		<div class="sheets" use:inview={0.35}>
+		<div class="sheets" use:inview={0.25}>
 			{#each versions as v, i (v.who)}
 				<figure class="item" style="--n: {i}">
-					<div class="sheet" aria-hidden="true">
-						{#each v.rows as kind, j}
-							<span class="r k{kind}" style="--j: {j}"></span>
-						{/each}
-					</div>
 					<figcaption>
 						<span class="who">{v.who}</span>
 						<span class="what">{v.text}</span>
 					</figcaption>
+					<!-- лист-пример: цифры выдуманные, но остаток денег одинаковый в двух версиях -->
+					<div class="sheet" class:big={v.big} aria-hidden="true">
+						<p class="title">{v.title}</p>
+						{#each v.rows as r, j (r.label)}
+							<p class="row {r.kind ?? ''}" style="--j: {j}">
+								<span class="label">{r.label}</span>
+								<span class="value num">{r.value}</span>
+							</p>
+						{/each}
+					</div>
 				</figure>
 			{/each}
 		</div>
@@ -54,7 +88,7 @@
 <style>
 	.versions {
 		background: var(--color-brick);
-		padding-block: clamp(5rem, 10vw, 9rem);
+		padding-block: var(--space-section);
 	}
 
 	.head {
@@ -68,78 +102,19 @@
 	.sheets {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: clamp(1.5rem, 3.5vw, 3.5rem);
-		margin-top: clamp(3rem, 6vw, 5rem);
+		gap: clamp(1.5rem, 3vw, 3rem);
+		margin-top: clamp(2.5rem, 5vw, 4rem);
 		align-items: start;
 	}
 
 	.item {
 		margin: 0;
-	}
-
-	.sheet {
 		display: flex;
 		flex-direction: column;
-		justify-content: flex-start;
-		gap: 0.7rem;
-		aspect-ratio: 1 / 1.25;
-		padding: 12% 11%;
-		background: #fff;
-		box-shadow:
-			0 1px 0 rgb(21 26 40 / 0.04),
-			0 24px 48px -28px rgb(21 26 40 / 0.35);
-	}
-
-	/* строки отчёта: обычная, раздел, итог, участок направления */
-	.r {
-		display: block;
-		height: 3px;
-		width: 100%;
-		background: #d9d6d2;
-		transform-origin: left center;
-	}
-
-	.k1 {
-		height: 6px;
-		width: 62%;
-		background: var(--color-ink);
-		margin-top: 0.35rem;
-	}
-
-	.k2 {
-		height: 6px;
-		background: var(--color-ink);
-		margin-top: auto;
-	}
-
-	.k3 {
-		height: 10px;
-		background: var(--color-red);
-	}
-
-	.item:first-child .r {
-		height: 8px;
-	}
-
-	.item:first-child .k0 {
-		background: #c3bfba;
-	}
-
-	/* при появлении строки заполняют лист сверху вниз: видно, насколько версии разной плотности */
-	@media (prefers-reduced-motion: no-preference) {
-		.r {
-			transform: scaleX(0);
-			transition: transform 0.5s var(--ease-out-soft);
-			transition-delay: calc(var(--n) * 140ms + var(--j) * 35ms);
-		}
-
-		.sheets:global(.on) .r {
-			transform: none;
-		}
 	}
 
 	figcaption {
-		margin-top: 1.25rem;
+		min-height: 6.5rem;
 	}
 
 	.who {
@@ -153,45 +128,120 @@
 		display: block;
 		margin-top: 0.5rem;
 		color: var(--color-ink-2);
-		max-width: 30ch;
+		max-width: 32ch;
 	}
 
-	@media (max-width: 767px) {
+	.sheet {
+		margin-top: 1.25rem;
+		padding: 1.4rem 1.5rem 1.5rem;
+		background: #fff;
+		font-size: clamp(0.8125rem, 0.72rem + 0.2vw, 0.9375rem);
+		line-height: 1.35;
+		box-shadow:
+			0 1px 0 rgb(21 26 40 / 0.04),
+			0 24px 48px -28px rgb(21 26 40 / 0.35);
+	}
+
+	.title {
+		padding-bottom: 0.7rem;
+		margin-bottom: 0.35rem;
+		border-bottom: 2px solid var(--color-ink);
+		font-family: var(--font-serif);
+		font-size: 1.25em;
+		line-height: 1.15;
+	}
+
+	.row {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		padding-block: 0.32rem;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.value {
+		white-space: nowrap;
+	}
+
+	.h {
+		font-weight: 600;
+		margin-top: 0.25rem;
+	}
+
+	.s {
+		padding-left: 0.9rem;
+		color: var(--color-ink-2);
+	}
+
+	.t {
+		margin-top: 0.25rem;
+		border-top: 2px solid var(--color-ink);
+		border-bottom: 0;
+		font-weight: 600;
+	}
+
+	.a .value {
+		color: var(--color-red-deep);
+		font-weight: 600;
+	}
+
+	/* версия собственника: четыре крупные цифры, подписи над ними */
+	.big .row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.15rem;
+		padding-block: 0.7rem;
+	}
+
+	.big .label {
+		color: var(--color-ink-2);
+	}
+
+	.big .value {
+		font-family: var(--font-serif);
+		font-size: 1.9em;
+		line-height: 1;
+		font-weight: 400;
+		color: var(--color-ink);
+	}
+
+	.big .a .value {
+		color: var(--color-red-deep);
+	}
+
+	.big .row:last-child {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	/* строки проявляются сверху вниз, листы по очереди: видно, что версии разной глубины */
+	@media (prefers-reduced-motion: no-preference) {
+		.row,
+		.title {
+			clip-path: inset(0 100% 0 0);
+			transition: clip-path 0.5s var(--ease-out-soft);
+			transition-delay: calc(var(--n) * 140ms + var(--j, -1) * 45ms + 60ms);
+		}
+
+		.sheets:global(.on) .row,
+		.sheets:global(.on) .title {
+			clip-path: inset(0);
+		}
+	}
+
+	@media (max-width: 1023px) {
 		.sheets {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 2.75rem;
-		}
-		.item {
-			display: grid;
-			grid-template-columns: clamp(5.5rem, 28vw, 7.5rem) minmax(0, 1fr);
-			gap: 1.25rem;
-			align-items: start;
-		}
-		.sheet {
-			gap: 0.3rem;
-			padding: 10% 11%;
-		}
-		.item:first-child .sheet {
-			gap: 0.45rem;
-		}
-		.item:nth-child(2) .sheet {
-			gap: 0.26rem;
-		}
-		.r {
-			height: 2px;
-		}
-		.k1,
-		.k2 {
-			height: 4px;
-		}
-		.k3 {
-			height: 6px;
-		}
-		.item:first-child .r {
-			height: 5px;
+			max-width: 34rem;
 		}
 		figcaption {
-			margin-top: 0;
+			min-height: 0;
+		}
+		.sheet {
+			margin-top: 1rem;
+			padding: 1.1rem 1.15rem 1.25rem;
 		}
 	}
 </style>

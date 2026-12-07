@@ -18,6 +18,11 @@
 	--ease-cover: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+:root {
+	/* вертикальный ритм разворотов: плотнее, как в журнале */
+	--space-section: clamp(3.5rem, 6.5vw, 6rem);
+}
+
 @layer base {
 	html {
 		-webkit-text-size-adjust: 100%;
