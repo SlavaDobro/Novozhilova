@@ -1,65 +1,46 @@
 @import 'tailwindcss';
 
+/* «Журнал». Палитра снята с фотосессии:
+   красное платье, белая студия, побелённый кирпич, синий пиджак */
 @theme {
-	--font-sans: 'Geologica Variable', 'Segoe UI', system-ui, sans-serif;
-	--font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+	--font-sans: 'Golos Text Variable', 'Segoe UI', system-ui, sans-serif;
+	--font-serif: 'Yeseva One', Georgia, 'Times New Roman', serif;
 
-	/* Чернила, фарфор, сургуч. Палитра снята с фотосессии:
-	   синий пиджак, студийный белый, красная блузка */
-	--color-night: #0d1424;
-	--color-night-2: #151f36;
-	--color-porcelain: #eef0f3;
-	--color-sheet: #ffffff;
-	--color-ink: #121a2e;
-	--color-ink-2: #4a5370;
-	--color-ink-3: #626a80;
-	--color-line: #d9dde5;
-	--color-line-2: #e8ebf0;
-	--color-claret: #a3192f;
-	--color-claret-dark: #861326;
-	--color-champagne: #cbb58c;
-	--color-group: #f1eadb;
-	--color-group-2: #f8f4ec;
-
-	/* совместимость со старыми именами */
-	--color-paper: #eef0f3;
-	--color-signal: #a3192f;
-	--color-signal-dark: #861326;
+	--color-red: #cf2129;
+	--color-red-deep: #a9161d;
+	--color-paper: #ffffff;
+	--color-brick: #ebe8e5;
+	--color-ink: #151a28;
+	--color-ink-2: #545a6a;
+	--color-line: #d9d5d1;
 
 	--ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
-	--ease-cinema: cubic-bezier(0.7, 0, 0.2, 1);
+	--ease-cover: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
 	html {
 		-webkit-text-size-adjust: 100%;
 		scroll-behavior: smooth;
-		scroll-padding-top: 5rem;
-	}
-
-	html.lenis,
-	html.lenis body {
-		height: auto;
-	}
-
-	html.lenis {
-		scroll-behavior: auto;
+		scroll-padding-top: 4.5rem;
+		overflow-x: clip;
 	}
 
 	body {
-		background: var(--color-porcelain);
+		background: var(--color-paper);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
-		font-size: 1rem;
-		font-weight: 350;
+		font-size: 1.0625rem;
+		font-weight: 400;
 		line-height: 1.6;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
+		overflow-x: clip;
 	}
 
 	@media (min-width: 1024px) {
 		body {
-			font-size: 1.0625rem;
+			font-size: 1.125rem;
 		}
 	}
 
@@ -67,139 +48,133 @@
 	h2,
 	h3 {
 		text-wrap: balance;
+		font-weight: 400;
 	}
 
-	p {
+	p,
+	li,
+	dd {
 		text-wrap: pretty;
 	}
 
 	::selection {
-		background: var(--color-claret);
+		background: var(--color-red);
 		color: #fff;
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--color-claret);
+		outline: 2px solid var(--color-ink);
 		outline-offset: 3px;
-		border-radius: 3px;
+		border-radius: 2px;
 	}
 
-	.on-dark :focus-visible {
-		outline-color: var(--color-champagne);
+	.on-red :focus-visible {
+		outline-color: #fff;
 	}
 }
 
 @layer components {
 	.wrap {
 		width: 100%;
-		max-width: 84rem;
+		max-width: 90rem;
 		margin-inline: auto;
-		padding-inline: 1.25rem;
-	}
-
-	@media (min-width: 640px) {
-		.wrap {
-			padding-inline: 2rem;
-		}
-	}
-
-	@media (min-width: 1280px) {
-		.wrap {
-			padding-inline: 3.5rem;
-		}
+		padding-inline: clamp(1rem, 3.4vw, 3rem);
 	}
 
 	.serif {
 		font-family: var(--font-serif);
-		font-variant-numeric: lining-nums;
+		font-weight: 400;
 	}
 
 	.num {
 		font-variant-numeric: tabular-nums lining-nums;
-		font-feature-settings: 'tnum' 1;
 	}
 
-	/* заголовок секции: антиква, плотная, без капса */
-	.display {
-		font-family: var(--font-serif);
+	/* рубрика журнала: короткая, строчными, красным */
+	.rubric {
+		font-size: 0.9375rem;
 		font-weight: 500;
-		font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
-		line-height: 0.98;
-		letter-spacing: -0.015em;
-		font-variant-numeric: lining-nums;
+		color: var(--color-red);
+	}
+
+	.on-red .rubric {
+		color: #fff;
+	}
+
+	/* на кирпичном фоне обычный красный не добирает контраста */
+	.on-brick .rubric {
+		color: var(--color-red-deep);
+	}
+
+	/* заголовок разворота */
+	.headline {
+		font-family: var(--font-serif);
+		font-size: clamp(2.375rem, 1.4rem + 3.6vw, 5rem);
+		line-height: 1.02;
+		letter-spacing: -0.01em;
+		margin-top: 1rem;
 	}
 
 	.lead {
-		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-		line-height: 1.6;
+		font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+		line-height: 1.55;
 		color: var(--color-ink-2);
-		font-weight: 330;
+		max-width: 38rem;
+	}
+
+	.on-red .lead {
+		color: #fff;
+		opacity: 0.92;
 	}
 
 	.btn {
-		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.6rem;
 		min-height: 3.25rem;
-		padding: 0 1.75rem;
-		border-radius: 3px;
-		font-weight: 450;
-		font-size: 0.98rem;
-		letter-spacing: 0.005em;
+		padding: 0 1.65rem;
+		border-radius: 999px;
+		font-weight: 600;
+		font-size: 1rem;
 		line-height: 1;
 		white-space: nowrap;
-		transition-property: background-color, color, border-color, scale;
-		transition-duration: 200ms;
+		text-decoration: none;
+		transition-property: background-color, color, box-shadow, scale;
+		transition-duration: 180ms;
 		transition-timing-function: ease-out;
 	}
 
-	.btn:not(:disabled):active {
+	.btn:active {
 		scale: 0.96;
 	}
 
-	.btn-primary {
-		background: var(--color-claret);
+	.btn-red {
+		background: var(--color-red);
 		color: #fff;
 	}
 
-	.btn-line {
-		border: 1px solid var(--color-line);
-		color: var(--color-ink);
+	.btn-white {
+		background: #fff;
+		color: var(--color-red-deep);
 	}
 
-	.btn-line-dark {
-		border: 1px solid rgb(255 255 255 / 0.28);
+	.btn-outline-white {
 		color: #fff;
+		border: 1.5px solid rgb(255 255 255 / 0.6);
 	}
 
 	@media (hover: hover) {
-		.btn-primary:hover {
-			background: var(--color-claret-dark);
+		.btn-red:hover {
+			background: var(--color-red-deep);
 		}
-		.btn-line:hover {
-			border-color: var(--color-ink);
+		.btn-white:hover {
+			background: #f6e9e9;
 		}
-		.btn-line-dark:hover {
+		.btn-outline-white:hover {
 			border-color: #fff;
+			background: rgb(255 255 255 / 0.08);
 		}
-	}
-
-	/* тонкое зерно на тёмных секциях — фактура бумаги и чернил */
-	.grain {
-		position: relative;
-		isolation: isolate;
-	}
-
-	.grain::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		pointer-events: none;
-		opacity: 0.07;
-		background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 	}
 }
 

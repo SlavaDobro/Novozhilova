@@ -1,45 +1,62 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import Header from '#lib/components/Header.svelte';
-	import Hero from '#lib/components/Hero.svelte';
+	import Cover from '#lib/components/Cover.svelte';
 	import Reports from '#lib/components/Reports.svelte';
 	import Systems from '#lib/components/Systems.svelte';
 	import Directories from '#lib/components/Directories.svelte';
-	import Programmer from '#lib/components/Programmer.svelte';
+	import Versions from '#lib/components/Versions.svelte';
+	import Brief from '#lib/components/Brief.svelte';
 	import Process from '#lib/components/Process.svelte';
-	import ImageBand from '#lib/components/ImageBand.svelte';
 	import About from '#lib/components/About.svelte';
-	import Faq from '#lib/components/Faq.svelte';
+	import Proof from '#lib/components/Proof.svelte';
 	import Contact from '#lib/components/Contact.svelte';
 </script>
 
 <svelte:head>
-	<title>Управленческая отчётность в 1С | Марина Новожилова</title>
+	<title>Марина Новожилова: управленческий учёт в 1С</title>
 	<meta
 		name="description"
-		content="Настройка отчётов ДДС, ОПиУ и управленческого баланса в 1С: УНФ, УТ, КА, ERP и отраслевые конфигурации. Справочники под управленческий учёт, ТЗ для программиста 1С."
+		content="Настройка отчётов ДДС, ОПиУ и управленческого баланса в 1С: УНФ, УТ, КА, ERP и отраслевые конфигурации. Справочники под управленческий учёт, версии отчётов, ТЗ для программиста 1С."
 	/>
-	<meta property="og:title" content="Управленческая отчётность в 1С | Марина Новожилова" />
+	<meta property="og:title" content="Марина Новожилова: управленческий учёт в 1С" />
 	<meta property="og:description" content="ДДС, ОПиУ и управленческий баланс в вашей 1С. Справочники, версии отчётов, ТЗ для программиста." />
 	<meta property="og:image" content={asset('img/marina-hero-1400.webp')} />
 	<meta property="og:locale" content="ru_RU" />
-	<meta name="theme-color" content="#0d1424" />
+	<meta name="theme-color" content="#cf2129" />
 </svelte:head>
 
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[3px] focus:bg-claret focus:px-4 focus:py-2 focus:text-white">
-	Перейти к содержанию
-</a>
+<a href="#main" class="skip">Перейти к содержанию</a>
 
 <Header />
 <main id="main">
-	<Hero />
+	<Cover />
 	<Reports />
 	<Systems />
 	<Directories />
-	<Programmer />
+	<Versions />
+	<Brief />
 	<Process />
-	<ImageBand />
 	<About />
-	<Faq />
+	<Proof />
 </main>
 <Contact />
+
+<style>
+	.skip {
+		position: fixed;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 60;
+		padding: 0.6rem 1rem;
+		border-radius: 999px;
+		background: #fff;
+		color: var(--color-ink);
+		font-weight: 600;
+		transform: translateY(-200%);
+	}
+
+	.skip:focus {
+		transform: none;
+	}
+</style>

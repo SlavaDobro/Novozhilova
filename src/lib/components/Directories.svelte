@@ -1,183 +1,162 @@
 <script lang="ts">
-	import { slide } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
-	import { ms } from '#lib/motion.js';
+	import { asset } from '$app/paths';
+	import { inview } from '#lib/motion.js';
 
-	type Node = { label: string; children?: string[] };
-	type Dir = { title: string; text: string; tree: Node[] };
-
-	const dirs: Dir[] = [
-		{
-			title: 'Номенклатура',
-			text: 'Группы товаров и услуг. От них зависит, в каких разрезах потом считаются выручка и маржа.',
-			tree: [
-				{ label: 'Товары', children: ['Готовая продукция', 'Товары для перепродажи'] },
-				{ label: 'Материалы', children: ['Сырьё', 'Упаковка'] },
-				{ label: 'Услуги', children: ['Доставка', 'Монтаж'] }
-			]
-		},
-		{
-			title: 'Статьи доходов и расходов',
-			text: 'На них стоит отчёт о прибылях и убытках. Каждая трата получает свою статью с понятным названием.',
-			tree: [
-				{ label: 'Коммерческие расходы', children: ['Реклама', 'Доставка покупателям'] },
-				{ label: 'Управленческие расходы', children: ['Оплата труда', 'Аренда офиса'] },
-				{ label: 'Прочие доходы', children: ['Курсовые разницы'] }
-			]
-		},
-		{
-			title: 'Статьи движения денег',
-			text: 'На них стоит ДДС. Поступления, выплаты и перемещения между своими счетами разведены по разным группам.',
-			tree: [
-				{ label: 'Поступления', children: ['От покупателей', 'Займы полученные'] },
-				{ label: 'Выплаты', children: ['Поставщикам', 'Налоги и взносы'] },
-				{ label: 'Перемещения', children: ['Между счетами'] }
-			]
-		}
+	const items = [
+		{ name: 'Номенклатура', text: 'Группы и виды товаров и услуг такие, чтобы была видна маржа по каждому направлению.' },
+		{ name: 'Статьи доходов и расходов', text: 'Каждая операция попадает в понятную строку ОПиУ, а «Прочее» остаётся пустым.' },
+		{ name: 'Статьи движения денег', text: 'Платёж из банка сразу ложится в нужную строку ДДС, без ручной разноски в конце месяца.' }
 	];
-
-	let openMap = $state<Record<string, boolean>>(
-		Object.fromEntries(dirs.map((d) => [`${d.title}/${d.tree[0].label}`, true]))
-	);
 </script>
 
-<section id="directories" class="bg-porcelain py-24 lg:py-36">
-	<div class="wrap">
-		<div class="grid gap-6 lg:grid-cols-12 lg:items-end">
-			<h2 class="display lg:col-span-7">Сначала порядок в&nbsp;справочниках</h2>
-			<p class="lead lg:col-span-5 lg:pb-2">
-				Если половина расходов лежит в&nbsp;статье «Прочие», отчёт о&nbsp;прибылях и&nbsp;убытках ничего не&nbsp;объяснит.
-				Поэтому до&nbsp;настройки отчётов я&nbsp;перебираю справочники.
-			</p>
+<section id="directories" class="spread">
+	<div class="wrap grid">
+		<div class="main">
+			<p class="rubric">Справочники</p>
+			<h2 class="quote serif" use:inview={0.5}>
+				Когда половина расходов в&nbsp;статье <span class="strike">«Прочее»</span>, отчёт ничего не&nbsp;говорит
+			</h2>
+			<div class="body">
+				<p>
+					Любой управленческий отчёт собирается из&nbsp;справочников. Если их&nbsp;завели наспех, ДДС не&nbsp;сойдётся
+					с&nbsp;банком, а&nbsp;прибыль в&nbsp;ОПиУ будет жить своей жизнью.
+				</p>
+				<p>
+					Поэтому я&nbsp;начинаю с&nbsp;них: разбираю, что уже есть, убираю дубли и&nbsp;раскладываю статьи так, чтобы
+					собственник узнавал в&nbsp;отчёте свой бизнес. Только потом настраиваю сами отчёты.
+				</p>
+			</div>
+
+			<dl class="list">
+				{#each items as it (it.name)}
+					<div>
+						<dt>{it.name}</dt>
+						<dd>{it.text}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 
-		<div class="mt-14 grid gap-5 md:grid-cols-3 lg:mt-20 lg:gap-8">
-			{#each dirs as d}
-				<article class="card">
-					<h3 class="serif text-[1.7rem] leading-[1.05] font-medium">{d.title}</h3>
-					<p class="mt-3 text-[0.95rem] text-ink-2">{d.text}</p>
-
-					<ul class="tree-list" aria-label="Пример справочника «{d.title}»">
-						{#each d.tree as node}
-							{@const key = `${d.title}/${node.label}`}
-							<li>
-								<button type="button" class="node" aria-expanded={!!openMap[key]} onclick={() => (openMap[key] = !openMap[key])}>
-									<span class="box" aria-hidden="true">{openMap[key] ? '−' : '+'}</span>
-									<span class="folder" aria-hidden="true"></span>
-									{node.label}
-								</button>
-								{#if openMap[key] && node.children}
-									<ul class="kids" transition:slide={{ duration: ms(240), easing: cubicOut }}>
-										{#each node.children as c}
-											<li class="leaf">{c}</li>
-										{/each}
-									</ul>
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				</article>
-			{/each}
-		</div>
+		<figure class="side">
+			<img
+				src={asset('img/marina-red-720.webp')}
+				srcset="{asset('img/marina-red-720.webp')} 720w, {asset('img/marina-red-1400.webp')} 1400w"
+				sizes="(min-width: 900px) 30vw, 100vw"
+				alt="Марина Новожилова в красной блузке у кирпичной стены"
+				width="1400"
+				height="2099"
+				loading="lazy"
+			/>
+		</figure>
 	</div>
 </section>
 
 <style>
-	.card {
-		display: flex;
-		flex-direction: column;
-		padding: 1.75rem 1.5rem 1.25rem;
-		border-radius: 4px;
-		background: var(--color-sheet);
-		box-shadow: 0 24px 60px -44px rgb(13 20 36 / 0.5);
+	.spread {
+		padding-block: clamp(5rem, 11vw, 10rem);
 	}
 
-	@media (min-width: 1024px) {
-		.card {
-			padding: 2.25rem 2rem 1.5rem;
-		}
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+		gap: clamp(2.5rem, 6vw, 7rem);
+		align-items: start;
 	}
 
-	.tree-list {
-		margin-top: 1.75rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--color-line-2);
+	.quote {
+		margin-top: 1rem;
+		font-size: clamp(2.25rem, 1.2rem + 3.9vw, 4.875rem);
+		line-height: 1.04;
+		letter-spacing: -0.01em;
+		max-width: 16ch;
 	}
 
-	.node {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
+	.strike {
+		position: relative;
+		white-space: nowrap;
+	}
+
+	/* единственный акцент разворота: «Прочее» перечёркивается, когда до него дошли */
+	.strike::after {
+		content: '';
+		position: absolute;
+		left: -3%;
+		right: -3%;
+		top: 54%;
+		height: 0.08em;
+		background: var(--color-red);
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 0.9s var(--ease-cover) 0.25s;
+	}
+
+	.quote:global(.on) .strike::after {
+		transform: scaleX(1);
+	}
+
+	.body {
+		margin-top: 2.25rem;
+		columns: 2;
+		column-gap: 2.5rem;
+		max-width: 48rem;
+		color: var(--color-ink-2);
+	}
+
+	.body p {
+		break-inside: avoid;
+	}
+
+	.body p + p {
+		margin-top: 1em;
+	}
+
+	.list {
+		margin: 3rem 0 0;
+		max-width: 48rem;
+	}
+
+	.list div {
+		display: grid;
+		grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+		gap: 0.25rem 2rem;
+		padding-block: 1rem;
+		border-top: 1px solid var(--color-line);
+	}
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--color-ink-2);
+	}
+
+	.side {
+		margin: 0;
+		position: sticky;
+		top: 6rem;
+	}
+
+	.side img {
+		display: block;
 		width: 100%;
-		min-height: 2.6rem;
-		padding: 0 0.4rem;
-		border-radius: 3px;
-		text-align: left;
-		font-weight: 450;
-		font-size: 0.95rem;
-		transition: background-color 150ms ease-out;
+		height: auto;
 	}
 
-	@media (hover: hover) {
-		.node:hover {
-			background: var(--color-group-2);
+	@media (max-width: 899px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
 		}
-	}
-
-	.box {
-		display: inline-grid;
-		place-items: center;
-		width: 1rem;
-		height: 1rem;
-		flex-shrink: 0;
-		border: 1px solid #cdbf9f;
-		border-radius: 2px;
-		font-size: 0.72rem;
-		line-height: 1;
-		color: var(--color-ink-2);
-	}
-
-	.folder {
-		position: relative;
-		width: 1.05rem;
-		height: 0.78rem;
-		flex-shrink: 0;
-		border-radius: 1px 2px 2px 2px;
-		background: #dcc488;
-	}
-
-	.folder::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: -3px;
-		width: 45%;
-		height: 4px;
-		border-radius: 2px 2px 0 0;
-		background: #cfb26a;
-	}
-
-	.kids {
-		margin-left: 0.9rem;
-		padding-left: 1.4rem;
-		border-left: 1px solid var(--color-line);
-	}
-
-	.leaf {
-		position: relative;
-		display: flex;
-		align-items: center;
-		min-height: 2.2rem;
-		font-size: 0.92rem;
-		color: var(--color-ink-2);
-	}
-
-	.leaf::before {
-		content: '';
-		position: absolute;
-		left: -1.4rem;
-		width: 0.9rem;
-		height: 1px;
-		background: var(--color-line);
+		.side {
+			position: static;
+			max-width: 28rem;
+		}
+		.body {
+			columns: 1;
+		}
+		.list div {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>

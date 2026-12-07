@@ -7,3 +7,22 @@ export function reducedMotion(): boolean {
 export function ms(value: number): number {
 	return reducedMotion() ? 0 : value;
 }
+
+/** Добавляет класс `on`, когда элемент впервые попадает в экран. Один раз. */
+export function inview(node: HTMLElement, threshold = 0.3) {
+	if (reducedMotion() || !('IntersectionObserver' in window)) {
+		node.classList.add('on');
+		return;
+	}
+	const io = new IntersectionObserver(
+		(entries) => {
+			if (entries.some((e) => e.isIntersecting)) {
+				node.classList.add('on');
+				io.disconnect();
+			}
+		},
+		{ threshold }
+	);
+	io.observe(node);
+	return { destroy: () => io.disconnect() };
+}

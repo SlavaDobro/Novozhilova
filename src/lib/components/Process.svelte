@@ -1,22 +1,23 @@
 <script lang="ts">
 	const steps = [
-		{ t: 'Смотрю вашу базу', d: 'Какая конфигурация и версия, как сейчас ведётся учёт, где расходятся цифры.' },
-		{ t: 'Решаем, какие нужны отчёты', d: 'На какие вопросы они должны отвечать и нужен ли разрез по направлениям или проектам.' },
-		{ t: 'Настраиваю', d: 'Привожу в порядок справочники и собираю отчёты. Если без доработки никак, пишу ТЗ.' },
-		{ t: 'Сверяем и передаю', d: 'Проверяем отчёты на ваших данных за прошлые месяцы. Показываю, где что смотреть.' }
+		{ title: 'Знакомство', text: 'Созваниваемся. Вы рассказываете, какая у вас 1С, какие отчёты нужны и что сейчас не сходится.' },
+		{ title: 'Разбор справочников', text: 'Нахожу дубли, «Прочее» и ошибки в статьях. Предлагаю структуру и согласую её с вами.' },
+		{ title: 'Настройка отчётов', text: 'Настраиваю ДДС, ОПиУ и баланс, а для каждого, кто будет их смотреть, свою версию.' },
+		{ title: 'Сверка и передача', text: 'Сверяем цифры с банком и вашими данными. Показываю, как формировать отчёты самостоятельно.' }
 	];
 </script>
 
-<section id="process" class="bg-porcelain py-24 lg:py-36">
+<section id="process" class="process">
 	<div class="wrap">
-		<h2 class="display max-w-[14ch]">Как идёт работа</h2>
+		<p class="rubric">Как идёт работа</p>
+		<h2 class="headline">От&nbsp;первого созвона до&nbsp;отчёта, которому верят</h2>
 
-		<ol class="steps mt-14 lg:mt-20">
-			{#each steps as s, i}
-				<li class="step">
-					<span class="step-n serif" aria-hidden="true">{i + 1}</span>
-					<h3 class="mt-6 text-[1.15rem] leading-snug font-[500]">{s.t}</h3>
-					<p class="mt-2 text-ink-2">{s.d}</p>
+		<ol class="steps">
+			{#each steps as s, i (s.title)}
+				<li>
+					<span class="n serif" aria-hidden="true">{i + 1}</span>
+					<h3>{s.title}</h3>
+					<p>{s.text}</p>
 				</li>
 			{/each}
 		</ol>
@@ -24,35 +25,70 @@
 </section>
 
 <style>
-	.steps {
-		display: grid;
-		gap: 0;
+	.process {
+		padding-block: clamp(5rem, 10vw, 9rem);
 	}
 
-	@media (min-width: 640px) {
+	.headline {
+		max-width: 18ch;
+	}
+
+	.steps {
+		list-style: none;
+		padding: 0;
+		margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 2.5rem clamp(1.25rem, 3vw, 2.75rem);
+		counter-reset: step;
+	}
+
+	li {
+		border-top: 1.5px solid var(--color-ink);
+		padding-top: 1rem;
+	}
+
+	.n {
+		display: block;
+		font-size: clamp(3.5rem, 2rem + 3.5vw, 5.5rem);
+		line-height: 1;
+		color: var(--color-red);
+	}
+
+	h3 {
+		margin-top: 1.25rem;
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+
+	p {
+		margin-top: 0.5rem;
+		color: var(--color-ink-2);
+	}
+
+	@media (max-width: 1023px) {
 		.steps {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0 2.5rem;
 		}
 	}
 
-	@media (min-width: 1024px) {
+	@media (max-width: 599px) {
 		.steps {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr);
+			gap: 2rem;
 		}
-	}
-
-	.step {
-		padding: 2rem 0 2.5rem;
-		border-top: 1px solid var(--color-line);
-	}
-
-	.step-n {
-		display: block;
-		font-size: clamp(4rem, 3rem + 3vw, 5.75rem);
-		line-height: 0.8;
-		font-weight: 400;
-		font-feature-settings: 'onum' 1;
-		color: var(--color-claret);
+		li {
+			display: grid;
+			grid-template-columns: 3.25rem minmax(0, 1fr);
+			column-gap: 1rem;
+		}
+		.n {
+			grid-row: span 2;
+			font-size: 3rem;
+		}
+		h3 {
+			margin-top: 0.4rem;
+		}
 	}
 </style>

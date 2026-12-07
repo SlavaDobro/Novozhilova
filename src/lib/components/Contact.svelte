@@ -1,69 +1,121 @@
 <script lang="ts">
-	import { asset } from '$app/paths';
 	import { contacts } from '#lib/site.js';
+	const year = new Date().getFullYear();
 </script>
 
-<section id="contact" class="grain on-dark bg-night text-white">
-	<div class="wrap grid gap-14 py-24 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-36">
-		<div class="lg:col-span-7">
-			<h2 class="display text-[clamp(2.9rem,1.6rem+4.6vw,5.75rem)]">Расскажите, какая у&nbsp;вас&nbsp;1С</h2>
-			<p class="mt-7 max-w-[30rem] text-[1.0625rem] leading-relaxed text-white/72 lg:text-[1.15rem]">
-				И&nbsp;что хотите видеть в&nbsp;отчётах. Посмотрю задачу и&nbsp;отвечу, что можно настроить своими
-				силами, а&nbsp;где понадобится программист.
-			</p>
+<footer id="contact" class="contact on-red">
+	<div class="wrap">
+		<p class="rubric">Связаться</p>
+		<h2 class="title serif">Расскажите, какая у&nbsp;вас 1С и&nbsp;что не&nbsp;сходится</h2>
+		<p class="lead">Отвечу, можно&nbsp;ли это настроить и&nbsp;с&nbsp;чего начать.</p>
 
-			<div class="mt-10 flex flex-wrap gap-3">
-				<a class="btn btn-primary" href={contacts.telegram} target="_blank" rel="noopener">Написать в Telegram</a>
-				<a class="btn btn-line-dark" href={contacts.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
-			</div>
-
-			<dl class="mt-14 grid gap-8 sm:grid-cols-2">
-				<div class="border-t border-champagne/35 pt-4">
-					<dt class="text-[0.8rem] text-champagne">Телефон</dt>
-					<dd class="serif mt-1 text-[1.75rem]"><a class="ul num" href={contacts.phoneHref}>{contacts.phoneLabel}</a></dd>
-				</div>
-				<div class="border-t border-champagne/35 pt-4">
-					<dt class="text-[0.8rem] text-champagne">Почта</dt>
-					<dd class="serif mt-1 text-[1.75rem]"><a class="ul" href="mailto:{contacts.email}">{contacts.email}</a></dd>
-				</div>
-			</dl>
+		<div class="actions">
+			<a class="btn btn-white" href={contacts.telegram} target="_blank" rel="noopener">Написать в&nbsp;Telegram<span class="sr-only"> (в новой вкладке)</span></a>
+			<a class="btn btn-outline-white" href={contacts.whatsapp} target="_blank" rel="noopener">Написать в&nbsp;WhatsApp<span class="sr-only"> (в новой вкладке)</span></a>
 		</div>
 
-		<div class="lg:col-span-5">
-			<img
-				class="w-full rounded-[3px] object-cover"
-				style="aspect-ratio: 4 / 5; object-position: 50% 15%"
-				src={asset('img/marina-arms-720.webp')}
-				srcset="{asset('img/marina-arms-720.webp')} 720w, {asset('img/marina-arms-1400.webp')} 1400w"
-				sizes="(min-width: 1024px) 34vw, 100vw"
-				alt="Марина Новожилова в тёмном пиджаке"
-				width="720"
-				height="1080"
-				loading="lazy"
-			/>
+		<dl class="direct">
+			<div>
+				<dt>Телефон</dt>
+				<dd><a href={contacts.phoneHref} class="num">{contacts.phoneLabel}</a></dd>
+			</div>
+			<div>
+				<dt>Почта</dt>
+				<dd><a href="mailto:{contacts.email}">{contacts.email}</a></dd>
+			</div>
+			<div>
+				<dt>Telegram</dt>
+				<dd><a href={contacts.telegram} target="_blank" rel="noopener">{contacts.telegramLabel}<span class="sr-only"> (в новой вкладке)</span></a></dd>
+			</div>
+		</dl>
+
+		<div class="base">
+			<span class="sign serif" aria-hidden="true">Новожилова</span>
+			<p>© {year} Марина Новожилова. Управленческий учёт в&nbsp;1С.</p>
 		</div>
 	</div>
-
-	<footer class="border-t border-white/10">
-		<div class="wrap flex flex-col gap-2 py-7 text-sm text-white/55 sm:flex-row sm:justify-between">
-			<p>© {new Date().getFullYear()} Марина Новожилова</p>
-			<p>Управленческая отчётность в 1С</p>
-		</div>
-	</footer>
-</section>
+</footer>
 
 <style>
-	.ul {
+	.contact {
+		background: var(--color-red);
+		color: #fff;
+		padding-top: clamp(5rem, 10vw, 9rem);
+		padding-bottom: 2rem;
+	}
+
+	.title {
+		margin-top: 1rem;
+		font-size: clamp(2.5rem, 1.3rem + 4.6vw, 6rem);
+		line-height: 1;
+		letter-spacing: -0.01em;
+		max-width: 15ch;
+	}
+
+	.lead {
+		margin-top: 1.5rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2.25rem;
+	}
+
+	.direct {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, max-content));
+		gap: 1.5rem clamp(2rem, 5vw, 5rem);
+		margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+	}
+
+	.direct dt {
+		font-size: 0.875rem;
+	}
+
+	.direct dd {
+		margin: 0.25rem 0 0;
+		font-size: 1.125rem;
+		font-weight: 500;
+	}
+
+	.direct a {
 		text-decoration: underline;
-		text-decoration-color: rgb(255 255 255 / 0.25);
-		text-underline-offset: 0.22em;
-		text-decoration-thickness: 1px;
+		text-decoration-color: rgb(255 255 255 / 0.45);
+		text-underline-offset: 0.2em;
 		transition: text-decoration-color 150ms ease-out;
 	}
 
 	@media (hover: hover) {
-		.ul:hover {
-			text-decoration-color: currentColor;
+		.direct a:hover {
+			text-decoration-color: #fff;
+		}
+	}
+
+	.base {
+		margin-top: clamp(4rem, 9vw, 7rem);
+		padding-top: 1.25rem;
+		border-top: 1px solid rgb(255 255 255 / 0.4);
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem 2rem;
+		flex-wrap: wrap;
+		font-size: 0.875rem;
+	}
+
+	.sign {
+		font-size: 1.75rem;
+		line-height: 1;
+	}
+
+	@media (max-width: 639px) {
+		.direct {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.actions .btn {
+			width: 100%;
 		}
 	}
 </style>
