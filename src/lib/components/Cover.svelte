@@ -55,22 +55,22 @@
 		<div class="lines left">
 			<a class="cl" href="#reports">
 				<span class="cl-title serif">ДДС, ОПиУ и&nbsp;баланс в&nbsp;вашей&nbsp;1С</span>
-				<span class="cl-text">УНФ, УТ, КА, ERP или отраслевая: настраиваю с&nbsp;учётом версии программы</span>
+				<span class="cl-text">УНФ, УТ, КА, ERP или отраслевая конфигурация. Учитываю, что умеет ваш релиз</span>
 			</a>
 			<a class="cl" href="#directories">
 				<span class="cl-title serif">Почему отчёты не&nbsp;сходятся</span>
-				<span class="cl-text">Почти всегда дело в&nbsp;справочниках, а&nbsp;не&nbsp;в&nbsp;отчётах</span>
+				<span class="cl-text">Обычно причина в&nbsp;справочниках: дубли статей и&nbsp;платежи в&nbsp;«Прочем»</span>
 			</a>
 		</div>
 
 		<div class="lines right">
 			<a class="cl" href="#versions">
 				<span class="cl-title serif">Один отчёт, три версии</span>
-				<span class="cl-text">Для собственника, финансиста и&nbsp;руководителей направлений</span>
+				<span class="cl-text">Собственник видит итоги, финансист расшифровку по&nbsp;статьям</span>
 			</a>
 			<a class="cl" href="#brief">
-				<span class="cl-title serif">ТЗ, которое программист поймёт</span>
-				<span class="cl-text">Пишу задание и&nbsp;веду доработку до&nbsp;результата</span>
+				<span class="cl-title serif">ТЗ для программиста&nbsp;1С</span>
+				<span class="cl-text">Если без доработки не&nbsp;обойтись, пишу задание и&nbsp;сама общаюсь с&nbsp;программистом</span>
 			</a>
 			<a class="btn btn-white cta" href="#contact">Написать Марине</a>
 		</div>

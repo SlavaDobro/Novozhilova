@@ -5,23 +5,23 @@
 	const qa = [
 		{
 			q: 'С чего вы начинаете работу?',
-			a: 'Со справочников. Если номенклатура и статьи заведены как попало, никакая настройка отчётов не поможет: цифры будут, а смысла в них не будет.'
+			a: 'Со справочников. Пока номенклатура и статьи заведены как попало, отчёт настроить можно, но пользоваться им не получится.'
 		},
 		{
 			q: 'Нужно ли менять или обновлять 1С?',
-			a: 'Чаще всего нет. Я работаю с той программой и версией, которая у вас уже стоит. Если для задачи действительно нужна доработка, скажу об этом до начала работы.'
+			a: 'Обычно нет. Я работаю в той программе и на том релизе, которые у вас стоят. Если для задачи понадобится доработка или обновление, скажу заранее.'
 		},
 		{
 			q: 'Почему не собрать отчёты в Excel?',
-			a: 'Можно, но каждый месяц заново и с риском ошибиться при выгрузке. Настроенный в 1С отчёт формируется за минуту и всегда на свежих данных.'
+			a: 'Собрать можно, но тогда каждый месяц придётся заново выгружать данные и проверять формулы. Отчёт, настроенный в 1С, формируется за пару минут на текущих данных.'
 		},
 		{
 			q: 'Вы работаете с отраслевыми конфигурациями?',
-			a: 'Да. Отраслевые решения построены на тех же механизмах, что и типовые, но у каждого свои особенности. Их я учитываю при настройке.'
+			a: 'Да. Отраслевые решения сделаны на основе типовых, но в каждом есть свои документы и настройки. Перед работой я разбираюсь, как устроена ваша.'
 		},
 		{
 			q: 'Сколько стоит настройка?',
-			a: 'Зависит от конфигурации, состояния справочников и того, какие отчёты нужны. Опишите задачу: после разбора базы назову стоимость и сроки.'
+			a: 'Зависит от конфигурации, от того, в каком состоянии справочники, и от того, какие отчёты нужны. Опишите задачу, я посмотрю базу и назову стоимость и сроки.'
 		}
 	];
 
@@ -29,25 +29,13 @@
 </script>
 
 <section id="about" class="about on-brick">
-	<figure class="wide">
-		<img
-			src={asset('img/marina-window-720.webp')}
-			srcset="{asset('img/marina-window-720.webp')} 720w, {asset('img/marina-window-1400.webp')} 1400w"
-			sizes="100vw"
-			alt="Марина Новожилова в красном платье у большого окна"
-			width="1400"
-			height="933"
-			loading="lazy"
-		/>
-	</figure>
-
 	<div class="wrap grid">
 		<div class="intro">
 			<p class="rubric">Интервью</p>
 			<h2 class="headline">Пять вопросов Марине</h2>
 			<p class="lead">
-				Марина Новожилова настраивает управленческий учёт в&nbsp;1С для собственников бизнеса и&nbsp;их&nbsp;финансистов.
-				Отвечает на&nbsp;то, о&nbsp;чём спрашивают чаще всего до&nbsp;начала работы.
+				Марина Новожилова настраивает управленческий учёт в&nbsp;1С. Здесь ответы на&nbsp;вопросы, которые ей
+				обычно задают перед началом работы.
 			</p>
 
 			{#if hasFacts}
@@ -60,6 +48,18 @@
 					{/if}
 				</dl>
 			{/if}
+
+			<figure class="portrait">
+				<img
+					src={asset('img/marina-chair-720.webp')}
+					srcset="{asset('img/marina-chair-720.webp')} 720w, {asset('img/marina-chair-1400.webp')} 1400w"
+					sizes="(min-width: 900px) 36vw, 100vw"
+					alt="Марина Новожилова в белой рубашке сидит в кресле и улыбается"
+					width="1400"
+					height="2099"
+					loading="lazy"
+				/>
+			</figure>
 		</div>
 
 		<div class="qa">
@@ -76,32 +76,14 @@
 <style>
 	.about {
 		background: var(--color-brick);
-		padding-bottom: clamp(5rem, 10vw, 9rem);
-	}
-
-	.wide {
-		margin: 0;
-	}
-
-	.wide img {
-		display: block;
-		width: 100%;
-		height: clamp(20rem, 52vw, 46rem);
-		object-fit: cover;
-		object-position: 50% 40%;
+		padding-block: clamp(5rem, 10vw, 9rem);
 	}
 
 	.grid {
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		gap: 3rem clamp(2.5rem, 6vw, 7rem);
-		padding-top: clamp(3.5rem, 7vw, 6rem);
 		align-items: start;
-	}
-
-	.intro {
-		position: sticky;
-		top: 6rem;
 	}
 
 	.lead {
@@ -129,6 +111,20 @@
 		font-weight: 500;
 	}
 
+	.portrait {
+		margin: 2.5rem 0 0;
+		max-width: 30rem;
+	}
+
+	.portrait img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 50% 30%;
+	}
+
 	.pair {
 		padding-block: 1.75rem;
 		border-top: 1px solid var(--color-line);
@@ -153,13 +149,8 @@
 		.grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.intro {
-			position: static;
-		}
-		.wide img {
-			height: auto;
-			aspect-ratio: 4 / 3;
-			object-position: 62% 50%;
+		.portrait {
+			margin-top: 2rem;
 		}
 	}
 </style>
