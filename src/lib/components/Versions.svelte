@@ -82,10 +82,6 @@
 				</figure>
 			{/each}
 		</div>
-		<p class="footnote">
-			Цифры условные. Остаток денег 1&nbsp;294&nbsp;600 одинаковый у&nbsp;собственника и&nbsp;финансиста: обе версии строятся
-			по&nbsp;одним и&nbsp;тем&nbsp;же документам.
-		</p>
 	</div>
 </section>
 
@@ -133,16 +129,6 @@
 		margin-top: 0.5rem;
 		color: var(--color-ink-2);
 		max-width: 32ch;
-	}
-
-	/* сноска внизу полосы, как в журнале */
-	.footnote {
-		margin-top: clamp(2rem, 4vw, 3rem);
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--color-line);
-		max-width: 46rem;
-		font-size: 0.875rem;
-		color: var(--color-ink-2);
 	}
 
 	.sheet {

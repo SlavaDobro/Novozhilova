@@ -3,14 +3,6 @@
 	import { asset } from '$app/paths';
 
 	const name = 'Новожилова';
-
-	// штрихкод номера: ширины полос, как у настоящего EAN, только выдуманные
-	const bars = [2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 1, 2, 3, 1];
-	const barcode = bars.reduce<{ x: number; w: number }[]>((acc, w, i) => {
-		const x = acc.length ? acc[acc.length - 1].x + acc[acc.length - 1].w + (i % 3 === 0 ? 2 : 1.4) : 0;
-		acc.push({ x, w: w * 1.2 });
-		return acc;
-	}, []);
 	let mast: HTMLElement;
 
 	// название журнала точно по ширине полосы, как на настоящей обложке
@@ -81,16 +73,6 @@
 				<span class="cl-text">Если без доработки не&nbsp;обойтись, пишу задание и&nbsp;сама общаюсь с&nbsp;программистом</span>
 			</a>
 			<a class="btn btn-white cta" href="#contact">Написать Марине</a>
-		</div>
-
-		<div class="issue">
-			<svg class="code" viewBox="0 0 {Math.ceil(barcode[barcode.length - 1].x + 4)} 40" aria-hidden="true">
-				{#each barcode as b, i (i)}
-					<rect x={b.x} y="0" width={b.w} height={i === 0 || i === barcode.length - 1 || i === 16 ? 40 : 34} fill="currentColor" />
-				{/each}
-			</svg>
-			<p class="issue-num num">1 294 600</p>
-			<p class="issue-text">Выпуск о&nbsp;деньгах, прибыли и&nbsp;балансе. Цена номера&nbsp;— после разбора вашей базы.</p>
 		</div>
 	</div>
 </section>
@@ -244,41 +226,6 @@
 		align-self: flex-start;
 	}
 
-	/* штрихкод внизу обложки, как на журнале в киоске */
-	.issue {
-		grid-column: 1;
-		grid-row: 3;
-		align-self: end;
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: 1rem;
-		align-items: end;
-		padding: 0.9rem 1rem 0.8rem;
-		background: #fff;
-		color: var(--color-ink);
-		max-width: 20rem;
-		animation: lines 0.4s var(--ease-out-soft) 0.8s both;
-	}
-
-	.code {
-		grid-row: span 2;
-		display: block;
-		width: 6.5rem;
-		height: auto;
-	}
-
-	.issue-num {
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-	}
-
-	.issue-text {
-		font-size: 0.75rem;
-		line-height: 1.35;
-		color: var(--color-ink-2);
-	}
-
 	@media (max-width: 899px) {
 		.grid-cover {
 			grid-template-columns: minmax(0, 1fr);
@@ -307,11 +254,6 @@
 		}
 		.right {
 			padding-top: 1.75rem;
-		}
-		.issue {
-			grid-column: 1;
-			grid-row: auto;
-			margin-top: 2.5rem;
 		}
 	}
 
