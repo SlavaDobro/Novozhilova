@@ -99,7 +99,8 @@
 			aria-controls="menu"
 			onclick={() => setOpen(!open)}
 		>
-			{open ? 'Закрыть' : 'Меню'}
+			<span class="menu-label">{open ? 'Закрыть' : 'Меню'}</span>
+			<span class="menu-icon" aria-hidden="true"></span>
 		</button>
 	</div>
 </header>
@@ -250,20 +251,82 @@
 		visibility: hidden;
 	}
 
+	.menu-icon {
+		display: none;
+	}
+
+	/* телефон: «Написать» всегда под рукой, меню сжимается до круглой кнопки со значком */
 	@media (max-width: 639px) {
+		.row {
+			gap: 0.5rem;
+		}
+		.brand-cover {
+			font-size: 0.875rem;
+			line-height: 1.2;
+		}
+		.brand-solid {
+			font-size: 1.375rem;
+		}
 		.write {
-			display: none;
+			padding: 0 1.1rem;
+		}
+		.menu-btn {
+			position: relative;
+			display: grid;
+			place-items: center;
+			min-width: 2.75rem;
+			width: 2.75rem;
+			padding: 0;
+		}
+		.menu-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		.menu-icon,
+		.menu-icon::before {
+			display: block;
+			width: 1.125rem;
+			height: 1.5px;
+			border-radius: 1px;
+			background: currentColor;
+			transition-property: translate, rotate;
+			transition-duration: 200ms;
+			transition-timing-function: var(--ease-out-soft);
+		}
+		.menu-icon {
+			position: relative;
+			translate: 0 -3px;
+		}
+		.menu-icon::before {
+			content: '';
+			position: absolute;
+			top: 6px;
+		}
+		.open .menu-icon {
+			translate: 0 0;
+			rotate: 45deg;
+		}
+		.open .menu-icon::before {
+			top: 0;
+			rotate: -90deg;
 		}
 	}
 
-	@media (max-width: 359px) {
-		.row {
-			gap: 0.75rem;
-		}
-		.brand-cover {
+	/* самые узкие экраны: подпись над обложкой переносится в две строки */
+	@media (max-width: 374px) {
+		.brand > .brand-cover {
 			white-space: normal;
-			max-width: 9rem;
-			line-height: 1.15;
+			max-width: 7.5rem;
+		}
+		.brand-solid {
+			font-size: 1.2rem;
+		}
+		.write {
+			padding: 0 0.8rem;
 		}
 	}
 

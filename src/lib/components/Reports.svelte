@@ -166,6 +166,10 @@
 		.toc {
 			max-width: 26rem;
 		}
+		/* пункты содержания под палец: 44px по высоте */
+		.toc a {
+			padding-block: 0.65rem;
+		}
 	}
 
 	.lead {

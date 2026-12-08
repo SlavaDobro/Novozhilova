@@ -89,12 +89,15 @@
 	}
 
 	.direct dd {
-		margin: 0.25rem 0 0;
+		margin: 0;
 		font-size: 1.125rem;
 		font-weight: 500;
 	}
 
 	.direct a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 		text-decoration: underline;
 		text-decoration-color: rgb(255 255 255 / 0.45);
 		text-underline-offset: 0.2em;
@@ -137,6 +140,7 @@
 	@media (max-width: 639px) {
 		.direct {
 			flex-direction: column;
+			gap: 0.75rem;
 		}
 		.actions .btn {
 			width: 100%;

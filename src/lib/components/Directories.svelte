@@ -253,6 +253,12 @@
 		.side {
 			max-width: 28rem;
 		}
+		/* на телефоне кадр короче: лицо и красная блузка, без лишней высоты */
+		.photo img {
+			aspect-ratio: 4 / 4.6;
+			object-fit: cover;
+			object-position: 50% 18%;
+		}
 		.example {
 			margin: -3rem 0 0 1rem;
 			width: auto;

@@ -171,6 +171,24 @@
 		margin-top: 1em;
 	}
 
+	/* телефон: названия парами, а не по одному в строку, так блок вдвое короче */
+	@media (max-width: 639px) {
+		.names {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+			gap: 1.75rem 1rem;
+		}
+		.full {
+			margin-top: 0.5rem;
+			font-size: 0.875rem;
+			line-height: 1.35;
+		}
+		.row2 {
+			margin-top: 1.75rem;
+		}
+	}
+
 	@media (max-width: 767px) {
 		.body {
 			columns: 1;

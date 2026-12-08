@@ -146,7 +146,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		min-height: 2.5rem;
+		min-height: 2.75rem;
 		padding: 0.35rem 0.85rem 0.35rem 0.65rem;
 		border: 1.5px solid var(--color-line);
 		border-radius: 999px;
