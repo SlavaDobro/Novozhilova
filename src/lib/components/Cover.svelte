@@ -29,7 +29,7 @@
 <section id="top" class="cover on-red">
 	<div class="wrap grid-cover">
 		<h1 class="mast serif" bind:this={mast}>
-			<span class="sr-only">Мария Новожилова, управленческий учёт в&nbsp;1С</span>
+			<span class="sr-only">Марина Новожилова, управленческий учёт в&nbsp;1С</span>
 			<span class="word" aria-hidden="true">
 				{#each name as ch, i}
 					<span class="ch"><span style="--i: {i}">{ch}</span></span>
@@ -43,13 +43,13 @@
 					src={asset('img/marina-hero-720.webp')}
 					srcset="{asset('img/marina-hero-720.webp')} 720w, {asset('img/marina-hero-1400.webp')} 1400w"
 					sizes="(min-width: 900px) 34vw, 100vw"
-					alt="Мария Новожилова в белой рубашке, тёмный пиджак на плече"
+					alt="Марина Новожилова в белой рубашке, тёмный пиджак на плече"
 					width="1400"
 					height="2099"
 					fetchpriority="high"
 				/>
 			</div>
-			<figcaption>Мария Новожилова, специалист по&nbsp;управленческому учёту в&nbsp;1С</figcaption>
+			<figcaption>Марина Новожилова, специалист по&nbsp;управленческому учёту в&nbsp;1С</figcaption>
 		</figure>
 
 		<div class="lines left">
@@ -72,7 +72,7 @@
 				<span class="cl-title serif">ТЗ для программиста&nbsp;1С</span>
 				<span class="cl-text">Если без доработки не&nbsp;обойтись, пишу задание и&nbsp;сама общаюсь с&nbsp;программистом</span>
 			</a>
-			<a class="btn btn-white cta" href="#contact">Написать Марии</a>
+			<a class="btn btn-white cta" href="#contact">Написать Марине</a>
 		</div>
 	</div>
 </section>

@@ -14,12 +14,12 @@
 </script>
 
 <svelte:head>
-	<title>Мария Новожилова: управленческий учёт в 1С</title>
+	<title>Марина Новожилова: управленческий учёт в 1С</title>
 	<meta
 		name="description"
 		content="Настройка отчётов ДДС, ОПиУ и управленческого баланса в 1С: УНФ, УТ, КА, ERP и отраслевые конфигурации. Справочники под управленческий учёт, версии отчётов, ТЗ для программиста 1С."
 	/>
-	<meta property="og:title" content="Мария Новожилова: управленческий учёт в 1С" />
+	<meta property="og:title" content="Марина Новожилова: управленческий учёт в 1С" />
 	<meta property="og:description" content="ДДС, ОПиУ и управленческий баланс в вашей 1С. Справочники, версии отчётов, ТЗ для программиста." />
 	<meta property="og:image" content={asset('img/marina-hero-1400.webp')} />
 	<meta property="og:locale" content="ru_RU" />

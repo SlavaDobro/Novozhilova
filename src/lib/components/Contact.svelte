@@ -38,7 +38,7 @@
 
 		<div class="base">
 			<span class="sign serif" aria-hidden="true">Новожилова</span>
-			<p>© {year} Мария Новожилова. Управленческий учёт в&nbsp;1С.</p>
+			<p>© {year} Марина Новожилова. Управленческий учёт в&nbsp;1С.</p>
 		</div>
 	</div>
 </footer>
