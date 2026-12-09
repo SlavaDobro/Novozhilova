@@ -37,8 +37,8 @@
 		</div>
 
 		<div class="base">
-			<span class="sign serif" aria-hidden="true">Новожилова</span>
-			<p>© {year} Марина Новожилова. Управленческий учёт в&nbsp;1С.</p>
+			<span class="sign serif" aria-hidden="true">Марина Finance</span>
+			<p>© {year} ИП&nbsp;Новожилова Марина Александровна. ОГРНИП&nbsp;324762700003117</p>
 		</div>
 	</div>
 </footer>

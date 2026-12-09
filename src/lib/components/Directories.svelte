@@ -47,7 +47,7 @@
 				src={asset('img/marina-red-720.webp')}
 				srcset="{asset('img/marina-red-720.webp')} 720w, {asset('img/marina-red-1400.webp')} 1400w"
 				sizes="(min-width: 900px) 30vw, 100vw"
-				alt="Марина Новожилова в красной блузке у кирпичной стены"
+				alt="Марина Finance в красной блузке у кирпичной стены"
 				width="1400"
 				height="2099"
 				loading="lazy"

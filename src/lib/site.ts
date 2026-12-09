@@ -1,11 +1,11 @@
-// Контакты. ЗАМЕНИТЬ на реальные данные Марины перед публикацией.
+// Контакты Марины. WhatsApp на том же номере, что и телефон.
 export const contacts = {
-	telegram: 'https://t.me/username',
-	telegramLabel: '@username',
-	whatsapp: 'https://wa.me/70000000000',
-	phoneLabel: '+7 (000) 000-00-00',
-	phoneHref: 'tel:+70000000000',
-	email: 'mail@example.ru'
+	telegram: 'https://t.me/Mapina_finance',
+	telegramLabel: '@Mapina_finance',
+	whatsapp: 'https://wa.me/79610256900',
+	phoneLabel: '+7 (961) 025-69-00',
+	phoneHref: 'tel:+79610256900',
+	email: 'mapina.yar@gmail.com'
 };
 
 /*

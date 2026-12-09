@@ -80,7 +80,7 @@
 	<div class="row wrap">
 		<a href="#top" class="brand">
 			<span class="brand-cover" aria-hidden={solid}>Управленческий учёт в&nbsp;1С</span>
-			<span class="brand-solid serif" aria-hidden={!solid}>Новожилова</span>
+			<span class="brand-solid serif" aria-hidden={!solid}>Марина Finance</span>
 		</a>
 
 		<nav class="links" aria-label="Разделы">
@@ -260,12 +260,18 @@
 		.row {
 			gap: 0.5rem;
 		}
-		.brand-cover {
+		.brand > .brand-cover {
+			white-space: normal;
+			max-width: 8.5rem;
 			font-size: 0.875rem;
 			line-height: 1.2;
 		}
-		.brand-solid {
-			font-size: 1.375rem;
+		/* имя в две строки, как логотип: «Марина» над «Finance» */
+		.brand > .brand-solid {
+			white-space: normal;
+			width: min-content;
+			font-size: 1.25rem;
+			line-height: 0.95;
 		}
 		.write {
 			padding: 0 1.1rem;
@@ -318,13 +324,6 @@
 
 	/* самые узкие экраны: подпись над обложкой переносится в две строки */
 	@media (max-width: 374px) {
-		.brand > .brand-cover {
-			white-space: normal;
-			max-width: 7.5rem;
-		}
-		.brand-solid {
-			font-size: 1.2rem;
-		}
 		.write {
 			padding: 0 0.8rem;
 		}

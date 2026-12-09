@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 
-	const name = 'Новожилова';
+	// пробел внутри названия неразрывный: каждая буква в своей ячейке
+	const name = 'Марина Finance'.replace(' ', '\u00a0');
 	let mast: HTMLElement;
 
 	// название журнала точно по ширине полосы, как на настоящей обложке
@@ -29,7 +30,7 @@
 <section id="top" class="cover on-red">
 	<div class="wrap grid-cover">
 		<h1 class="mast serif" bind:this={mast}>
-			<span class="sr-only">Марина Новожилова, управленческий учёт в&nbsp;1С</span>
+			<span class="sr-only">Марина Finance, управленческий учёт в&nbsp;1С</span>
 			<span class="word" aria-hidden="true">
 				{#each name as ch, i}
 					<span class="ch"><span style="--i: {i}">{ch}</span></span>
@@ -37,19 +38,21 @@
 			</span>
 		</h1>
 
+		<p class="motto serif">Превращаю хаос в&nbsp;управляемую систему</p>
+
 		<figure class="photo">
 			<div class="frame">
 				<img
 					src={asset('img/marina-hero-720.webp')}
 					srcset="{asset('img/marina-hero-720.webp')} 720w, {asset('img/marina-hero-1400.webp')} 1400w"
 					sizes="(min-width: 900px) 34vw, 100vw"
-					alt="Марина Новожилова в белой рубашке, тёмный пиджак на плече"
+					alt="Марина Finance в белой рубашке, тёмный пиджак на плече"
 					width="1400"
 					height="2099"
 					fetchpriority="high"
 				/>
 			</div>
-			<figcaption>Марина Новожилова, специалист по&nbsp;управленческому учёту в&nbsp;1С</figcaption>
+			<figcaption>Марина Finance, специалист по&nbsp;управленческому учёту в&nbsp;1С</figcaption>
 		</figure>
 
 		<div class="lines left">
@@ -59,7 +62,7 @@
 			</a>
 			<a class="cl" href="#directories">
 				<span class="cl-title serif">Почему отчёты не&nbsp;сходятся</span>
-				<span class="cl-text">Обычно причина в&nbsp;справочниках: дубли статей и&nbsp;платежи в&nbsp;«Прочем»</span>
+				<span class="cl-text">Обычно причина в&nbsp;справочниках: неверно настроены статьи, номенклатура или используются неверные операции</span>
 			</a>
 		</div>
 
@@ -72,7 +75,7 @@
 				<span class="cl-title serif">ТЗ для программиста&nbsp;1С</span>
 				<span class="cl-text">Если без доработки не&nbsp;обойтись, пишу задание и&nbsp;сама общаюсь с&nbsp;программистом</span>
 			</a>
-			<a class="btn btn-white cta" href="#contact">Написать Марине</a>
+			<a class="btn btn-white cta" href="#contact">Написать Марине Finance</a>
 		</div>
 	</div>
 </section>
@@ -95,9 +98,10 @@
 
 	.mast {
 		grid-column: 1 / -1;
+		grid-row: 1;
 		margin-top: 0.05em;
 		/* до подгонки скриптом: близкое значение, чтобы не прыгало */
-		font-size: calc((100vw - 2 * clamp(1rem, 3.4vw, 3rem)) / 6.05);
+		font-size: calc((100vw - 2 * clamp(1rem, 3.4vw, 3rem)) / 8.3);
 		line-height: 0.92;
 		white-space: nowrap;
 		text-align: center;
@@ -127,9 +131,23 @@
 		}
 	}
 
+	/* строка под названием журнала, как девиз на обложке */
+	.motto {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		margin-top: clamp(0.5rem, 1.2vw, 1rem);
+		padding-top: clamp(0.6rem, 1.2vw, 1rem);
+		border-top: 1px solid rgb(255 255 255 / 0.45);
+		font-size: clamp(1.3125rem, 0.9rem + 1.5vw, 2.25rem);
+		line-height: 1.15;
+		text-align: center;
+		text-wrap: balance;
+		animation: lines 0.4s var(--ease-out-soft) 0.55s both;
+	}
+
 	.photo {
 		grid-column: 2;
-		grid-row: 2 / span 2;
+		grid-row: 3 / span 2;
 		margin: clamp(0.75rem, 1.6vw, 1.5rem) 0 0;
 	}
 
@@ -167,7 +185,7 @@
 	}
 
 	.lines {
-		grid-row: 2;
+		grid-row: 3;
 		display: flex;
 		flex-direction: column;
 		gap: clamp(1.5rem, 2.6vw, 2.25rem);
@@ -229,6 +247,13 @@
 	@media (max-width: 899px) {
 		.grid-cover {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.mast,
+		.motto {
+			grid-row: auto;
+		}
+		.motto {
+			text-align: start;
 		}
 		.photo {
 			grid-column: 1;

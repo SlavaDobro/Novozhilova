@@ -32,9 +32,9 @@
 	<div class="wrap grid">
 		<div class="intro">
 			<p class="rubric">Интервью</p>
-			<h2 class="headline">Пять вопросов Марине</h2>
+			<h2 class="headline">Пять вопросов Марине Finance</h2>
 			<p class="lead">
-				Марина Новожилова настраивает управленческий учёт в&nbsp;1С. Здесь ответы на&nbsp;вопросы, которые ей
+				Здесь ответы на&nbsp;вопросы, которые ей
 				обычно задают перед началом работы.
 			</p>
 
@@ -54,7 +54,7 @@
 					src={asset('img/marina-chair-720.webp')}
 					srcset="{asset('img/marina-chair-720.webp')} 720w, {asset('img/marina-chair-1400.webp')} 1400w"
 					sizes="(min-width: 900px) 36vw, 100vw"
-					alt="Марина Новожилова в белой рубашке сидит в кресле и улыбается"
+					alt="Марина Finance в белой рубашке сидит в кресле и улыбается"
 					width="1400"
 					height="2099"
 					loading="lazy"
