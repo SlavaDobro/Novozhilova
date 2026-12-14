@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { contacts } from '#lib/site.js';
 	import Coupon from './Coupon.svelte';
+	import Credit from './Credit.svelte';
 	const year = new Date().getFullYear();
 </script>
 
@@ -38,6 +39,7 @@
 
 		<div class="base">
 			<span class="sign serif" aria-hidden="true">Марина Finance</span>
+			<Credit />
 			<p>© {year} ИП&nbsp;Новожилова Марина Александровна. ОГРНИП&nbsp;324762700003117</p>
 		</div>
 	</div>
@@ -115,14 +117,14 @@
 		padding-top: 1.25rem;
 		border-top: 1px solid rgb(255 255 255 / 0.4);
 		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 1rem 2rem;
+		align-items: center;
+		gap: 1rem clamp(2rem, 4vw, 4rem);
 		flex-wrap: wrap;
 		font-size: 0.875rem;
 	}
 
 	.sign {
+		margin-right: auto;
 		font-size: 1.75rem;
 		line-height: 1;
 	}

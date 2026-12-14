@@ -2123,14 +2123,14 @@ dd {
 	padding-top: 1.25rem;
 	border-top: 1px solid rgb(255 255 255 / 0.4);
 	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: 1rem 2rem;
+	align-items: center;
+	gap: 1rem clamp(2rem, 4vw, 4rem);
 	flex-wrap: wrap;
 	font-size: 0.875rem;
 }
 
 .contact .sign {
+	margin-right: auto;
 	font-size: 1.75rem;
 	line-height: 1;
 }
@@ -3007,6 +3007,65 @@ html {
 	.policy-brief .wp-block-table tbody tr:last-child td:last-child {
 		margin-top: 0.5rem;
 		font-weight: 400;
+	}
+}
+
+/* ---------- Знак Zero Bounce в подвале ---------- */
+
+.credit {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-height: 2.75rem;
+	text-decoration: none;
+}
+
+/* две строки подписи стоят вровень с двумя строками логотипа */
+.credit .words {
+	padding-top: 0.15rem;
+	line-height: 1.37rem;
+	text-align: right;
+}
+
+@media (max-width: 639px) {
+	.credit .words {
+		text-align: left;
+	}
+}
+
+.credit svg {
+	flex-shrink: 0;
+	width: auto;
+	height: 2.25rem;
+	fill: currentColor;
+}
+
+.credit .line {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 7.5;
+}
+
+/* черта логотипа — затухающий отскок: при наведении схлопывается в ноль и приземляется другой стороной */
+.credit .trace {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.credit:focus-visible .trace {
+	transform: scaleY(-1);
+}
+
+@media (hover: hover) {
+	.credit:hover .trace {
+		transform: scaleY(-1);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.credit .trace {
+		transition: transform 700ms ease-out;
+		transition-timing-function: linear(0, 0.06, 0.25, 0.56, 1 36%, 0.81, 0.75 54%, 0.81, 1 73%, 0.94 82%, 1 91%, 0.985, 1);
 	}
 }
 
