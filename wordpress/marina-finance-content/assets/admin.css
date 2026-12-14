@@ -1,0 +1,276 @@
+.marina-form {
+	display: grid;
+	grid-template-columns: 12rem minmax(0, 46rem);
+	gap: 0 2rem;
+	align-items: start;
+	margin-top: 1rem;
+}
+
+.marina-intro {
+	margin: 0.25rem 0 0;
+}
+
+.marina-notice ul {
+	margin: 0 0 0.75rem 1.25rem;
+	list-style: disc;
+}
+
+.marina-notice form {
+	margin: 0 0 0.75rem;
+}
+
+/* ---------- Разделы ---------- */
+
+.marina-nav {
+	position: sticky;
+	top: 48px;
+}
+
+.marina-nav ul {
+	margin: 0;
+}
+
+.marina-nav li {
+	margin: 0;
+}
+
+.marina-nav a {
+	display: block;
+	padding: 0.5rem 0.75rem;
+	border-inline-start: 4px solid transparent;
+	color: #1d2327;
+	text-decoration: none;
+}
+
+.marina-nav a:hover {
+	background: #fff;
+}
+
+.marina-nav a[aria-current] {
+	border-color: #a9161d;
+	background: #fff;
+	font-weight: 600;
+}
+
+.marina-panel {
+	padding: 1.25rem 1.5rem 1.5rem;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.marina-panel + .marina-panel {
+	margin-top: 1.5rem;
+}
+
+.marina-panel[hidden] {
+	display: none;
+}
+
+.marina-panel > h2 {
+	margin: 0 0 1.25rem;
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+.marina-panel > h2:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.marina-panel > h2 + .marina-help {
+	margin: -0.75rem 0 1.25rem;
+}
+
+/* ---------- Поля ---------- */
+
+.marina-field {
+	margin-bottom: 1.25rem;
+}
+
+.marina-field label,
+.marina-label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+}
+
+.marina-field input:not([type='hidden']),
+.marina-field textarea {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0.4rem 0.65rem;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.marina-field textarea {
+	field-sizing: content;
+	min-height: 4.5rem;
+	resize: vertical;
+}
+
+.marina-help {
+	margin: 0.35rem 0 0;
+	color: #50575e;
+}
+
+.marina-image img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	max-height: 14rem;
+	margin-bottom: 0.6rem;
+}
+
+.marina-image img[hidden] {
+	display: none;
+}
+
+.marina-image-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+/* ---------- Группы ---------- */
+
+.marina-rows {
+	margin: 2rem 0;
+}
+
+.marina-rows > h3 {
+	margin: 0 0 0.25rem;
+	font-size: 1rem;
+}
+
+.marina-rows > .button {
+	margin-top: 1rem;
+}
+
+.marina-row {
+	position: relative;
+	margin-top: 0.75rem;
+	padding: 1rem 1rem 0;
+	border: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+/* legend уходит с рамки внутрь блока */
+.marina-row > legend {
+	float: inline-start;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.marina-row > legend + * {
+	clear: both;
+}
+
+.marina-row > .marina-row-actions {
+	clear: none;
+	display: flex;
+	justify-content: flex-end;
+	gap: 1.25rem;
+	min-height: 24px;
+	margin-bottom: 0.75rem;
+}
+
+.marina-row-actions + .marina-field {
+	clear: both;
+}
+
+.marina-row-actions button {
+	min-height: 24px;
+}
+
+.marina-row-actions button:disabled {
+	color: #a7aaad;
+	text-decoration: none;
+	cursor: default;
+}
+
+.marina-row-actions .marina-delete {
+	color: #b32d2e;
+}
+
+.marina-row .marina-field label {
+	font-weight: 500;
+}
+
+/* ---------- Сохранение ---------- */
+
+.marina-save {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	grid-column: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin-top: 1rem;
+	padding: 0.85rem 0;
+	border-top: 1px solid #c3c4c7;
+	background: #f0f0f1;
+}
+
+@media (max-width: 960px) {
+	.marina-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.marina-nav {
+		position: static;
+		margin-bottom: 1rem;
+	}
+
+	.marina-nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+
+	.marina-nav a {
+		padding: 0.6rem 0.8rem;
+		border: 1px solid #c3c4c7;
+		background: #fff;
+	}
+
+	.marina-save {
+		grid-column: 1;
+	}
+}
+
+@media (max-width: 782px) {
+	.marina-panel {
+		padding: 1rem;
+	}
+
+	/* меньше 16px телефон увеличивает страницу при вводе */
+	.marina-field input:not([type='hidden']),
+	.marina-field textarea {
+		font-size: 16px;
+	}
+
+	.marina-row-actions button {
+		min-height: 44px;
+	}
+}
+
+/* Браузер прокручивает страницу к разделу из адреса. Отступ оставляет её наверху, где сообщение о сохранении. */
+.marina-panel {
+	scroll-margin-top: 100vh;
+}
+
+/* ---------- Политика: что сделано и что дальше ---------- */
+
+.marina-policy {
+	margin: 1rem 0 1.5rem;
+	padding: 0.25rem 1rem;
+	border-inline-start: 4px solid #a9161d;
+	background: #f6f7f7;
+}

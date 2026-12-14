@@ -1,0 +1,43 @@
+# Стенд для проверки темы и плагина: docker compose up -d, затем http://localhost:8092
+# Тема и плагин ставятся из готовых архивов в dist, как это делает заказчик.
+#
+# Вход в админку стенда: http://localhost:8092/wp-admin, логин admin, пароль stand-local-only (только для этого компьютера).
+# Обновить тему и плагин на стенде после python wordpress/build.py (в Git Bash, из папки wordpress):
+#   MSYS_NO_PATHCONV=1 docker compose run --rm -T cli sh -c "wp plugin install /dist/marina-finance-content.zip --force; wp theme install /dist/marina-finance.zip --force"
+# Если стенд новый: после up выполнить chown www-data на wp-content и wp core install, затем те же команды с --activate.
+name: marina-wp
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes: [db:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 30
+  wordpress:
+    image: wordpress:7.1.5-php8.3-apache
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:8092:80"]
+    environment: &env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG: "1"
+    volumes:
+      - site:/var/www/html
+  cli:
+    image: wordpress:cli-php8.3
+    profiles: [tools]
+    user: "33:33"
+    depends_on: [wordpress]
+    environment: *env
+    volumes:
+      - site:/var/www/html
+      - ./dist:/dist:ro
+volumes: { db: {}, site: {} }

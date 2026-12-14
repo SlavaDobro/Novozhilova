@@ -1,0 +1,3029 @@
+/*
+ * Стили темы «Марина Finance».
+ * Порядок: шрифты, сброс, основа, общие классы, разделы сайта, страницы WordPress.
+ * Палитра снята с фотосессии: красное платье, белая студия, побелённый кирпич, синий пиджак.
+ */
+
+/* ---------- Шрифты ---------- */
+
+@font-face {
+	font-family: 'Golos Text Variable';
+	font-display: swap;
+	font-weight: 400 900;
+	src: url(../fonts/golos-text-cyrillic-ext-wght-normal.woff2) format('woff2');
+	unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+	font-family: 'Golos Text Variable';
+	font-display: swap;
+	font-weight: 400 900;
+	src: url(../fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2');
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+	font-family: 'Golos Text Variable';
+	font-display: swap;
+	font-weight: 400 900;
+	src: url(../fonts/golos-text-latin-ext-wght-normal.woff2) format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Golos Text Variable';
+	font-display: swap;
+	font-weight: 400 900;
+	src: url(../fonts/golos-text-latin-wght-normal.woff2) format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Yeseva One';
+	font-display: swap;
+	font-weight: 400;
+	src: url(../fonts/yeseva-one-cyrillic-400-normal.woff2) format('woff2');
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+	font-family: 'Yeseva One';
+	font-display: swap;
+	font-weight: 400;
+	src: url(../fonts/yeseva-one-latin-400-normal.woff2) format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Переменные ---------- */
+
+:root {
+	--font-sans: 'Golos Text Variable', 'Segoe UI', system-ui, sans-serif;
+	--font-serif: 'Yeseva One', Georgia, 'Times New Roman', serif;
+
+	--color-red: #cf2129;
+	--color-red-deep: #a9161d;
+	--color-paper: #ffffff;
+	--color-brick: #ebe8e5;
+	--color-ink: #151a28;
+	--color-ink-2: #545a6a;
+	--color-line: #d9d5d1;
+
+	--ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+	--ease-cover: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* вертикальный ритм разворотов */
+	--space-section: clamp(3.5rem, 6.5vw, 6rem);
+	--admin-bar: 0px;
+}
+
+/* ---------- Сброс ---------- */
+
+*,
+::before,
+::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0 solid;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+a {
+	color: inherit;
+	text-decoration: inherit;
+}
+
+b,
+strong {
+	font-weight: bolder;
+}
+
+ol,
+ul {
+	list-style: none;
+}
+
+img,
+svg,
+video,
+iframe {
+	display: block;
+	vertical-align: middle;
+}
+
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	letter-spacing: inherit;
+	color: inherit;
+	background-color: transparent;
+	border-radius: 0;
+}
+
+button {
+	-webkit-appearance: button;
+	appearance: button;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* ---------- Основа ---------- */
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+	scroll-behavior: smooth;
+	scroll-padding-top: calc(4.5rem + var(--admin-bar));
+	overflow-x: clip;
+}
+
+body {
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-sans);
+	font-size: 1.0625rem;
+	font-weight: 400;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+	body {
+		font-size: 1.125rem;
+	}
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+	font-weight: 400;
+}
+
+p,
+li,
+dd {
+	text-wrap: pretty;
+}
+
+::selection {
+	background: var(--color-red);
+	color: #fff;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.on-red :focus-visible {
+	outline-color: #fff;
+}
+
+/* ---------- Общие классы ---------- */
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.skip {
+	position: fixed;
+	top: calc(0.75rem + var(--admin-bar));
+	left: 0.75rem;
+	z-index: 60;
+	padding: 0.6rem 1rem;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--color-ink);
+	font-weight: 600;
+	transform: translateY(-300%);
+}
+
+.skip:focus {
+	transform: none;
+}
+
+.wrap {
+	width: 100%;
+	max-width: 90rem;
+	margin-inline: auto;
+	padding-inline: clamp(1rem, 3.4vw, 3rem);
+}
+
+.serif {
+	font-family: var(--font-serif);
+	font-weight: 400;
+}
+
+.num {
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* рубрика журнала: короткая, строчными, красным */
+.rubric {
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: var(--color-red);
+}
+
+.on-red .rubric {
+	color: #fff;
+}
+
+/* на кирпичном фоне обычный красный не добирает контраста */
+.on-brick .rubric {
+	color: var(--color-red-deep);
+}
+
+/* заголовок разворота */
+.headline {
+	font-family: var(--font-serif);
+	font-size: clamp(2.375rem, 1.4rem + 3.6vw, 5rem);
+	line-height: 1.02;
+	letter-spacing: -0.01em;
+	margin-top: 1rem;
+	overflow-wrap: break-word;
+}
+
+.lead {
+	font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+	line-height: 1.55;
+	color: var(--color-ink-2);
+	max-width: 38rem;
+}
+
+.lead + .lead {
+	margin-top: 1em;
+}
+
+.on-red .lead {
+	color: #fff;
+	opacity: 0.92;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	max-width: 100%;
+	min-height: 3.25rem;
+	padding: 0.5rem 1.65rem;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.1;
+	text-align: center;
+	text-decoration: none;
+	transition-property: background-color, color, box-shadow, scale;
+	transition-duration: 180ms;
+	transition-timing-function: ease-out;
+}
+
+.btn:active {
+	scale: 0.96;
+}
+
+.btn-red {
+	background: var(--color-red);
+	color: #fff;
+}
+
+.btn-white {
+	background: #fff;
+	color: var(--color-red-deep);
+}
+
+.btn-outline-white {
+	color: #fff;
+	border: 1.5px solid rgb(255 255 255 / 0.6);
+}
+
+@media (hover: hover) {
+	.btn-red:hover {
+		background: var(--color-red-deep);
+	}
+
+	.btn-white:hover {
+		background: #f6e9e9;
+	}
+
+	.btn-outline-white:hover {
+		border-color: #fff;
+		background: rgb(255 255 255 / 0.08);
+	}
+}
+
+/* ---------- Шапка и меню ---------- */
+
+.bar {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 40;
+	color: #fff;
+	background: var(--color-red);
+	transition-property: background-color, color, box-shadow;
+	transition-duration: 200ms;
+	transition-timing-function: ease-out;
+}
+
+.bar.solid {
+	background: rgb(255 255 255 / 0.96);
+	color: var(--color-ink);
+	box-shadow: 0 1px 0 var(--color-line);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+	.bar.solid {
+		background: rgb(255 255 255 / 0.86);
+		backdrop-filter: blur(14px) saturate(1.4);
+	}
+}
+
+/* поверх открытого меню шапка снова красная */
+.bar.open {
+	background: var(--color-red);
+	color: #fff;
+	box-shadow: none;
+	backdrop-filter: none;
+}
+
+.bar .row {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	height: 4rem;
+}
+
+.bar .brand {
+	position: relative;
+	min-width: 0;
+	display: grid;
+	grid-template-columns: minmax(0, auto);
+	text-decoration: none;
+	margin-right: auto;
+	min-height: 2.75rem;
+	align-items: center;
+}
+
+.bar .brand > span {
+	grid-area: 1 / 1;
+	transition-property: opacity, translate;
+	transition-duration: 200ms;
+	transition-timing-function: ease-out;
+	white-space: nowrap;
+}
+
+.bar .brand-cover {
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.bar .brand-solid {
+	font-size: 1.625rem;
+	line-height: 1;
+	opacity: 0;
+	translate: 0 4px;
+}
+
+.bar.solid:not(.open) .brand-cover {
+	opacity: 0;
+	translate: 0 -4px;
+}
+
+.bar.solid:not(.open) .brand-solid {
+	opacity: 1;
+	translate: 0 0;
+}
+
+.bar .links {
+	display: none;
+	gap: 0.25rem;
+}
+
+.bar .links a {
+	padding: 0.6rem 0.75rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	text-decoration: none;
+	border-radius: 999px;
+	transition: background-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+	.bar .links a:hover {
+		background: rgb(255 255 255 / 0.14);
+	}
+	.bar.solid .links a:hover {
+		background: rgb(21 26 40 / 0.06);
+	}
+}
+
+.bar .write {
+	flex-shrink: 0;
+	min-height: 2.75rem;
+	padding: 0 1.25rem;
+	font-size: 0.9375rem;
+	white-space: nowrap;
+}
+
+.bar .menu-btn {
+	flex-shrink: 0;
+	min-height: 2.75rem;
+	min-width: 5.5rem;
+	padding: 0 1rem;
+	border-radius: 999px;
+	font: inherit;
+	font-weight: 600;
+	font-size: 0.9375rem;
+	color: inherit;
+	background: transparent;
+	border: 1.5px solid currentColor;
+	cursor: pointer;
+}
+
+.bar.open .write {
+	visibility: hidden;
+}
+
+.bar .menu-icon {
+	display: none;
+}
+
+/* телефон: «Написать» всегда под рукой, меню сжимается до круглой кнопки со значком */
+@media (max-width: 639px) {
+	.bar .row {
+		gap: 0.5rem;
+	}
+	/* слишком длинное слово обрежется, но не ляжет под кнопку */
+	.bar .brand > span {
+		overflow-x: clip;
+	}
+	.bar .brand > .brand-cover {
+		white-space: normal;
+		max-width: 8.5rem;
+		font-size: 0.875rem;
+		line-height: 1.2;
+	}
+	/* имя в две строки, как логотип: «Марина» над «Finance» */
+	.bar .brand > .brand-solid {
+		white-space: normal;
+		width: min-content;
+		max-width: 100%;
+		font-size: 1.25rem;
+		line-height: 0.95;
+	}
+	.bar .write {
+		padding: 0 1.1rem;
+	}
+	.bar .menu-btn {
+		position: relative;
+		display: grid;
+		place-items: center;
+		min-width: 2.75rem;
+		width: 2.75rem;
+		padding: 0;
+	}
+	.bar .menu-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.bar .menu-icon,
+	.bar .menu-icon::before {
+		display: block;
+		width: 1.125rem;
+		height: 1.5px;
+		border-radius: 1px;
+		background: currentColor;
+		transition-property: translate, rotate;
+		transition-duration: 200ms;
+		transition-timing-function: var(--ease-out-soft);
+	}
+	.bar .menu-icon {
+		position: relative;
+		translate: 0 -3px;
+	}
+	.bar .menu-icon::before {
+		content: '';
+		position: absolute;
+		top: 6px;
+	}
+	.bar.open .menu-icon {
+		translate: 0 0;
+		rotate: 45deg;
+	}
+	.bar.open .menu-icon::before {
+		top: 0;
+		rotate: -90deg;
+	}
+}
+
+/* самые узкие экраны: подпись над обложкой переносится в две строки */
+@media (max-width: 374px) {
+	.bar .write {
+		padding: 0 0.8rem;
+	}
+}
+
+@media (min-width: 1180px) {
+	.bar .links {
+		display: flex;
+	}
+	.bar .menu-btn {
+		display: none;
+	}
+}
+
+.menu {
+	position: fixed;
+	inset: 0;
+	z-index: 39;
+	background: var(--color-red);
+	color: #fff;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.menu .menu-inner {
+	display: flex;
+	flex-direction: column;
+	padding-top: 6rem;
+	padding-bottom: 2.5rem;
+	min-height: 100%;
+}
+
+.menu .menu-inner > a {
+	font-size: clamp(2.25rem, 9vw, 3.5rem);
+	line-height: 1.15;
+	padding: 0.35rem 0;
+	text-decoration: none;
+	border-bottom: 1px solid rgb(255 255 255 / 0.3);
+}
+
+.menu .menu-contacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: auto;
+	padding-top: 2.5rem;
+}
+
+/* ---------- Обложка ---------- */
+
+.cover {
+	background: var(--color-red);
+	color: #fff;
+	padding-top: 4rem;
+	padding-bottom: clamp(2.5rem, 5vw, 4rem);
+	overflow: hidden;
+}
+
+.cover .grid-cover {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+	column-gap: clamp(1.25rem, 3vw, 3rem);
+	border-top: 1px solid rgb(255 255 255 / 0.45);
+}
+
+.cover .mast {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	margin-top: 0.05em;
+	/* до подгонки скриптом: близкое значение, чтобы не прыгало */
+	font-size: calc((100vw - 2 * clamp(1rem, 3.4vw, 3rem)) / var(--mast, 8.3));
+	line-height: 0.92;
+	white-space: nowrap;
+	text-align: center;
+	letter-spacing: -0.01em;
+}
+
+.cover .word {
+	display: inline-block;
+}
+
+.cover .ch {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: top;
+	padding-bottom: 0.06em;
+}
+
+.cover .ch > span {
+	display: inline-block;
+	animation: rise 1.1s var(--ease-cover) both;
+	animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+
+@keyframes rise {
+	from {
+		transform: translateY(105%);
+	}
+}
+
+/* строка под названием журнала, как девиз на обложке */
+.cover .motto {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	margin-top: clamp(0.5rem, 1.2vw, 1rem);
+	padding-top: clamp(0.6rem, 1.2vw, 1rem);
+	border-top: 1px solid rgb(255 255 255 / 0.45);
+	font-size: clamp(1.3125rem, 0.9rem + 1.5vw, 2.25rem);
+	line-height: 1.15;
+	text-align: center;
+	text-wrap: balance;
+	animation: lines 0.4s var(--ease-out-soft) 0.55s both;
+}
+
+.cover .photo {
+	grid-column: 2;
+	grid-row: 3 / span 2;
+	margin: clamp(0.75rem, 1.6vw, 1.5rem) 0 0;
+}
+
+.cover .frame {
+	overflow: hidden;
+	background: #e9ebed;
+	animation: reveal 1.3s var(--ease-cover) 0.45s both;
+}
+
+.cover .frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+	animation: settle 1.3s var(--ease-cover) 0.45s both;
+}
+
+@keyframes reveal {
+	from {
+		clip-path: inset(100% 0 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes settle {
+	from {
+		transform: scale(1.06);
+	}
+}
+
+.cover figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.8125rem;
+}
+
+.cover .lines {
+	grid-row: 3;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(1.5rem, 2.6vw, 2.25rem);
+	padding-top: clamp(1.25rem, 3vw, 2.5rem);
+	animation: lines 0.4s var(--ease-out-soft) 0.7s both;
+}
+
+@keyframes lines {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+.cover .left {
+	grid-column: 1;
+}
+
+.cover .right {
+	grid-column: 3;
+}
+
+.cover .cl {
+	display: block;
+	text-decoration: none;
+	max-width: 22rem;
+}
+
+.cover .cl-title {
+	display: block;
+	font-size: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
+	line-height: 1.08;
+	text-decoration-line: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.14em;
+	transition: text-decoration-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+	.cover .cl:hover .cl-title {
+		text-decoration-color: currentColor;
+	}
+}
+
+.cover .cl-text {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	opacity: 0.9;
+	max-width: 19rem;
+}
+
+.cover .cta {
+	align-self: flex-start;
+}
+
+@media (max-width: 899px) {
+	.cover .grid-cover {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cover .mast,
+	.cover .motto {
+		grid-row: auto;
+	}
+	.cover .motto {
+		text-align: start;
+	}
+	.cover .photo {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 0.875rem;
+	}
+	.cover .frame {
+		aspect-ratio: 4 / 4.5;
+	}
+	.cover .frame img {
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 14%;
+	}
+	.cover .lines {
+		grid-row: auto;
+		padding-top: 2rem;
+		gap: 1.75rem;
+	}
+	.cover .left,
+	.cover .right {
+		grid-column: 1;
+	}
+	.cover .right {
+		padding-top: 1.75rem;
+	}
+}
+
+@media (min-width: 900px) and (max-height: 820px) {
+	.cover .frame {
+		aspect-ratio: 4 / 5;
+	}
+	.cover .frame img {
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 12%;
+	}
+}
+
+/* ---------- Отчёты ---------- */
+
+.reports {
+	padding-block: var(--space-section);
+}
+
+.reports .top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(17rem, 24rem);
+	gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+	align-items: end;
+}
+
+.reports .head {
+	max-width: 52rem;
+}
+
+/* содержание номера с отточием до номера полосы */
+.reports .toc {
+	border-top: 4px solid var(--color-ink);
+	padding-top: 0.85rem;
+}
+
+.reports .toc-title {
+	font-size: 1.375rem;
+	line-height: 1.15;
+}
+
+.reports .toc ol {
+	list-style: none;
+	padding: 0;
+	margin: 0.6rem 0 0;
+}
+
+.reports .toc a {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	padding-block: 0.4rem;
+	text-decoration: none;
+	color: var(--color-ink);
+	font-size: 0.9375rem;
+}
+
+.reports .toc .t {
+	min-width: 0;
+}
+
+.reports .toc .dots {
+	flex: 1;
+	min-width: 1rem;
+	border-bottom: 1.5px dotted var(--color-ink-2);
+	translate: 0 -0.25em;
+}
+
+.reports .toc .pg {
+	font-weight: 600;
+	color: var(--color-red-deep);
+}
+
+@media (hover: hover) {
+	.reports .toc a:hover .t {
+		text-decoration: underline;
+		text-decoration-color: var(--color-red);
+		text-underline-offset: 0.2em;
+	}
+}
+
+@media (max-width: 899px) {
+	.reports .top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.reports .toc {
+		max-width: 26rem;
+	}
+	/* пункты содержания под палец: 44px по высоте */
+	.reports .toc a {
+		padding-block: 0.65rem;
+	}
+}
+
+.reports .lead {
+	margin-top: 1.5rem;
+}
+
+.reports .cols {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0 clamp(1.5rem, 3.5vw, 3.5rem);
+	margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.reports .col {
+	border-top: 1.5px solid var(--color-ink);
+	padding-top: 1.25rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.reports .abbr {
+	font-size: clamp(4rem, 2rem + 5.4vw, 7.5rem);
+	line-height: 0.95;
+	letter-spacing: -0.02em;
+}
+
+.reports .fig {
+	display: block;
+	width: 100%;
+	max-width: 15rem;
+	height: auto;
+	margin-top: 1.75rem;
+}
+
+.reports .name {
+	margin-top: 1.75rem;
+	font-size: 1.3125rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.reports .text {
+	margin-top: 0.6rem;
+	color: var(--color-ink-2);
+	max-width: 34ch;
+}
+
+/* пять уровней прибыли: короткие строки с красной чертой, как в справочнике */
+.reports .levels {
+	list-style: none;
+	padding: 0;
+	margin: 0.75rem 0 0;
+	max-width: 36ch;
+	color: var(--color-ink-2);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+
+.reports .levels li {
+	position: relative;
+	padding-inline-start: 1.1rem;
+}
+
+.reports .levels li + li {
+	margin-top: 0.45rem;
+}
+
+.reports .levels li::before {
+	content: '';
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0.7em;
+	width: 0.55rem;
+	height: 2px;
+	background: var(--color-red);
+}
+
+.reports .check {
+	margin-top: auto;
+	padding-top: 1.25rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	max-width: 34ch;
+}
+
+.reports .check::before {
+	content: '';
+	display: block;
+	width: 2rem;
+	height: 2px;
+	margin-bottom: 0.75rem;
+	background: var(--color-red);
+}
+
+@media (max-width: 899px) {
+	.reports .cols {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 3rem;
+	}
+}
+
+/* ---------- Конфигурации ---------- */
+
+.systems {
+	background: var(--color-brick);
+	padding-block: var(--space-section);
+}
+
+.systems .names {
+	list-style: none;
+	padding: 0;
+	margin: 1.5rem 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 1.5rem clamp(1.75rem, 4.5vw, 4.5rem);
+}
+
+/* max-width: длинное название переносится, а не уходит за край */
+.systems .names li,
+.systems .industry {
+	display: flex;
+	flex-direction: column;
+	max-width: 100%;
+}
+
+.systems .short {
+	font-size: clamp(3.5rem, 1.6rem + 7vw, 9.5rem);
+	line-height: 0.9;
+	letter-spacing: -0.02em;
+}
+
+.systems .full {
+	margin-top: 0.75rem;
+	font-size: 0.9375rem;
+	color: var(--color-ink-2);
+}
+
+.systems .row2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 2.5rem clamp(2rem, 5vw, 5rem);
+	margin-top: 1.5rem;
+}
+
+.systems .industry {
+	margin: 0;
+}
+
+.systems .industry .short {
+	color: var(--color-red);
+	font-size: min(clamp(3.5rem, 1.6rem + 7vw, 8rem), 12.5vw);
+}
+
+/* врезка как в газете: толстая линия сверху, заголовок, тонкие линейки между пунктами */
+.systems .note {
+	flex: 0 1 22rem;
+	min-width: min(100%, 17rem);
+	border-top: 4px solid var(--color-ink);
+	padding-top: 0.85rem;
+}
+
+.systems .note-title {
+	font-size: 1.375rem;
+	line-height: 1.15;
+}
+
+.systems .checks {
+	list-style: none;
+	padding: 0;
+	margin: 0.75rem 0 0;
+}
+
+.systems .checks li {
+	display: grid;
+	grid-template-columns: 1.1rem minmax(0, 1fr);
+	gap: 0.75rem;
+	padding-block: 0.55rem;
+	border-top: 1px solid var(--color-line);
+	font-size: 0.9375rem;
+	line-height: 1.4;
+}
+
+/* квадрат с галочкой, как в бумажном чек-листе */
+.systems .checks li::before {
+	content: '';
+	width: 1.1rem;
+	height: 1.1rem;
+	margin-top: 0.1rem;
+	border: 1.5px solid var(--color-red);
+	background: no-repeat center / 0.75rem
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3' fill='none' stroke='%23cf2129' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* две газетные колонки с линейкой между ними */
+.systems .body {
+	columns: 2;
+	column-gap: clamp(2rem, 5vw, 4rem);
+	column-rule: 1px solid var(--color-line);
+	margin-top: clamp(2.5rem, 5vw, 3.5rem);
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--color-line);
+	max-width: 72rem;
+	color: var(--color-ink-2);
+}
+
+.systems .body p {
+	break-inside: avoid;
+}
+
+.systems .body p + p {
+	margin-top: 1em;
+}
+
+/* телефон: названия парами, а не по одному в строку, так блок вдвое короче */
+@media (max-width: 639px) {
+	.systems .names {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: 1.75rem 1rem;
+	}
+	.systems .full {
+		margin-top: 0.5rem;
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+	.systems .row2 {
+		margin-top: 1.75rem;
+	}
+}
+
+@media (max-width: 767px) {
+	.systems .body {
+		columns: 1;
+	}
+	.systems .note {
+		flex-basis: 100%;
+	}
+}
+
+/* ---------- Справочники ---------- */
+
+.spread {
+	padding-block: var(--space-section);
+}
+
+.spread .grid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+	gap: clamp(2.5rem, 6vw, 7rem);
+	align-items: start;
+}
+
+.spread .quote {
+	margin-top: 1rem;
+	font-size: clamp(2.25rem, 1.2rem + 3.9vw, 4.875rem);
+	line-height: 1.04;
+	letter-spacing: -0.01em;
+	max-width: 16ch;
+}
+
+.spread .strike {
+	position: relative;
+	white-space: nowrap;
+}
+
+/* единственный акцент разворота: «Прочее» перечёркивается, когда до него дошли */
+.spread .strike::after {
+	content: '';
+	position: absolute;
+	left: -3%;
+	right: -3%;
+	top: 54%;
+	height: 0.08em;
+	background: var(--color-red);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.9s var(--ease-cover) 0.25s;
+}
+
+.spread .quote.on .strike::after {
+	transform: scaleX(1);
+}
+
+.spread .body {
+	margin-top: 2.25rem;
+	columns: 2;
+	column-gap: 2.5rem;
+	column-rule: 1px solid var(--color-line);
+	max-width: 48rem;
+	color: var(--color-ink-2);
+}
+
+.spread .body p {
+	break-inside: avoid;
+}
+
+/* буквица, как в начале журнальной статьи */
+.spread .body p:first-child::first-letter {
+	float: inline-start;
+	font-family: var(--font-serif);
+	font-size: 3.6em;
+	line-height: 0.82;
+	padding: 0.08em 0.1em 0 0;
+	color: var(--color-red);
+}
+
+.spread .body p + p {
+	margin-top: 1em;
+}
+
+.spread .list {
+	margin: 3rem 0 0;
+	max-width: 48rem;
+}
+
+.spread .list div {
+	display: grid;
+	grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+	gap: 0.25rem 2rem;
+	padding-block: 1rem;
+	border-top: 1px solid var(--color-line);
+}
+
+.spread dt {
+	font-weight: 600;
+}
+
+.spread dd {
+	margin: 0;
+	color: var(--color-ink-2);
+}
+
+.spread .photo {
+	margin: 0;
+}
+
+.spread .photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* карточка лежит на краю фото, как вклейка */
+.spread .example {
+	position: relative;
+	margin: -3.5rem 0 0 -2rem;
+	width: calc(100% + 1rem);
+	max-width: 22rem;
+	padding: 1.25rem 1.4rem 1.4rem;
+	background: var(--color-brick);
+}
+
+.spread .ex-title {
+	font-weight: 600;
+}
+
+.spread .ex-label {
+	margin-top: 0.9rem;
+	font-size: 0.8125rem;
+	color: var(--color-ink-2);
+}
+
+.spread .dupes {
+	list-style: none;
+	padding: 0;
+	margin: 0.35rem 0 0;
+}
+
+.spread .dupes li {
+	padding-block: 0.3rem;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.spread .dupes del {
+	position: relative;
+	text-decoration: line-through var(--color-red) 2px;
+}
+
+.spread .result {
+	margin-top: 0.35rem;
+	font-size: 1.375rem;
+	line-height: 1.15;
+	color: var(--color-red-deep);
+}
+
+/* дубли зачёркиваются по очереди, когда карточка в кадре; без анимации линия просто есть */
+@media (prefers-reduced-motion: no-preference) {
+	.js .spread .dupes del {
+		text-decoration: none;
+	}
+	.js .spread .dupes del::after {
+		content: '';
+		position: absolute;
+		left: -2px;
+		right: -2px;
+		top: 55%;
+		height: 2px;
+		background: var(--color-red);
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 0.45s var(--ease-out-soft);
+		transition-delay: calc(0.2s + var(--i) * 0.15s);
+	}
+	.js .spread .example.on .dupes del::after {
+		transform: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.spread .dupes del {
+		text-decoration: line-through;
+	}
+	.spread .dupes del::after {
+		display: none;
+	}
+}
+
+@media (max-width: 899px) {
+	.spread .grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.spread .side {
+		max-width: 28rem;
+	}
+	/* на телефоне кадр короче: лицо и красная блузка, без лишней высоты */
+	.spread .photo img {
+		aspect-ratio: 4 / 4.6;
+		object-fit: cover;
+		object-position: 50% 18%;
+	}
+	.spread .example {
+		margin: -3rem 0 0 1rem;
+		width: auto;
+	}
+	.spread .body {
+		columns: 1;
+	}
+	.spread .list div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Версии отчётов ---------- */
+
+.versions {
+	background: var(--color-brick);
+	padding-block: var(--space-section);
+}
+
+.versions .head {
+	max-width: 50rem;
+}
+
+.versions .lead {
+	margin-top: 1.5rem;
+}
+
+.versions .sheets {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1.5rem, 3vw, 3rem);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+	align-items: start;
+}
+
+.versions .item {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.versions figcaption {
+	min-height: 6.5rem;
+}
+
+.versions .who {
+	display: block;
+	font-family: var(--font-serif);
+	font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+	line-height: 1.1;
+}
+
+.versions .what {
+	display: block;
+	margin-top: 0.5rem;
+	color: var(--color-ink-2);
+	max-width: 32ch;
+}
+
+.versions .sheet {
+	margin-top: 1.25rem;
+	padding: 1.4rem 1.5rem 1.5rem;
+	background: #fff;
+	font-size: clamp(0.8125rem, 0.72rem + 0.2vw, 0.9375rem);
+	line-height: 1.35;
+	box-shadow:
+		0 1px 0 rgb(21 26 40 / 0.04),
+		0 24px 48px -28px rgb(21 26 40 / 0.35);
+}
+
+.versions .title {
+	padding-bottom: 0.7rem;
+	margin-bottom: 0.35rem;
+	border-bottom: 2px solid var(--color-ink);
+	font-family: var(--font-serif);
+	font-size: 1.25em;
+	line-height: 1.15;
+}
+
+.versions .row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	padding-block: 0.32rem;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.versions .value {
+	white-space: nowrap;
+}
+
+.versions .h {
+	font-weight: 600;
+	margin-top: 0.25rem;
+}
+
+.versions .s {
+	padding-left: 0.9rem;
+	color: var(--color-ink-2);
+}
+
+.versions .t {
+	margin-top: 0.25rem;
+	border-top: 2px solid var(--color-ink);
+	border-bottom: 0;
+	font-weight: 600;
+}
+
+.versions .a .value {
+	color: var(--color-red-deep);
+	font-weight: 600;
+}
+
+/* версия собственника: четыре крупные цифры, подписи над ними */
+.versions .big .row {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.15rem;
+	padding-block: 0.7rem;
+}
+
+.versions .big .label {
+	color: var(--color-ink-2);
+}
+
+.versions .big .value {
+	font-family: var(--font-serif);
+	font-size: 1.9em;
+	line-height: 1;
+	font-weight: 400;
+	color: var(--color-ink);
+}
+
+.versions .big .a .value {
+	color: var(--color-red-deep);
+}
+
+.versions .big .row:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+/* строки проявляются сверху вниз, листы по очереди: видно, что версии разной глубины */
+@media (prefers-reduced-motion: no-preference) {
+	.js .versions .row,
+	.js .versions .title {
+		clip-path: inset(0 100% 0 0);
+		transition: clip-path 0.5s var(--ease-out-soft);
+		transition-delay: calc(var(--n) * 140ms + var(--j, -1) * 45ms + 60ms);
+	}
+
+	.js .versions .sheets.on .row,
+	.js .versions .sheets.on .title {
+		clip-path: inset(0);
+	}
+}
+
+@media (max-width: 1023px) {
+	.versions .sheets {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.75rem;
+		max-width: 34rem;
+	}
+	.versions figcaption {
+		min-height: 0;
+	}
+	.versions .sheet {
+		margin-top: 1rem;
+		padding: 1.1rem 1.15rem 1.25rem;
+	}
+}
+
+/* ---------- ТЗ программисту ---------- */
+
+.brief {
+	background: var(--color-red);
+	color: #fff;
+	padding-block: var(--space-section);
+	overflow: hidden;
+}
+
+.brief .grid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: clamp(3rem, 6vw, 7rem);
+	align-items: center;
+}
+
+.brief .headline {
+	max-width: 17ch;
+}
+
+.brief .lead {
+	margin-top: 1.5rem;
+}
+
+.brief .sub {
+	margin-top: 2.75rem;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.brief .inside {
+	list-style: none;
+	padding: 0;
+	margin: 0.75rem 0 0;
+	max-width: 36rem;
+}
+
+.brief .inside li {
+	padding-block: 0.85rem;
+	border-top: 1px solid rgb(255 255 255 / 0.35);
+	font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+	font-family: var(--font-serif);
+	line-height: 1.25;
+}
+
+.brief .inside li:last-child {
+	border-bottom: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.brief .after {
+	margin-top: 1.75rem;
+	max-width: 36rem;
+	opacity: 0.92;
+}
+
+.brief .price {
+	margin-top: 1.25rem;
+	display: inline-block;
+	padding: 0.6rem 1rem;
+	border-radius: 0.5rem;
+	background: rgb(0 0 0 / 0.16);
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.brief .side {
+	display: grid;
+	justify-items: center;
+}
+
+.brief .doc {
+	margin: 0;
+	width: min(100%, 26rem);
+	rotate: 2.5deg;
+}
+
+.brief .page {
+	background: #fff;
+	color: var(--color-ink);
+	padding: 2.25rem 2rem 2.5rem;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	box-shadow: 0 40px 80px -40px rgb(60 0 0 / 0.65);
+}
+
+.brief .doc-title {
+	font-family: var(--font-serif);
+	font-size: 1.5rem;
+	line-height: 1.1;
+}
+
+.brief .doc-sub {
+	margin-top: 0.25rem;
+	color: var(--color-ink-2);
+}
+
+.brief .doc-h {
+	margin-top: 1.1rem;
+	font-weight: 600;
+}
+
+.brief .doc-p {
+	margin-top: 0.2rem;
+	color: var(--color-ink-2);
+}
+
+.brief .doc-table {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 0.3rem 1rem;
+	margin-top: 0.5rem;
+	padding: 0.6rem 0;
+	border-block: 1px solid var(--color-line);
+}
+
+.brief .doc-table span:nth-child(-n + 3) {
+	color: var(--color-ink-2);
+}
+
+.brief .doc-table .num {
+	text-align: right;
+}
+
+/* переписка под листом задания: вопросы программиста идут Марине */
+.brief .chat {
+	position: relative;
+	width: min(100%, 26rem);
+	margin-top: 1.75rem;
+	display: grid;
+	gap: 0.6rem;
+}
+
+.brief .msg {
+	max-width: 85%;
+}
+
+.brief .msg.me {
+	justify-self: end;
+}
+
+.brief .from {
+	display: block;
+	margin-bottom: 0.2rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: #ffb3b6;
+}
+
+.brief .me .from {
+	color: var(--color-red-deep);
+}
+
+.brief .bubble {
+	padding: 0.7rem 0.95rem;
+	border-radius: 1rem 1rem 1rem 0.25rem;
+	background: var(--color-ink);
+	color: #fff;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	box-shadow: 0 14px 30px -18px rgb(40 0 0 / 0.7);
+}
+
+.brief .me .bubble {
+	border-radius: 1rem 1rem 0.25rem 1rem;
+	background: #fff;
+	color: var(--color-ink);
+}
+
+@media (max-width: 899px) {
+	.brief .grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.brief .chat {
+		width: min(100%, 24rem);
+	}
+	.brief .doc {
+		width: min(88%, 24rem);
+		rotate: 2deg;
+	}
+	.brief .page {
+		padding: 1.75rem 1.5rem 2rem;
+	}
+}
+
+/* ---------- Как идёт работа ---------- */
+
+.process {
+	padding-block: var(--space-section);
+}
+
+.process .headline {
+	max-width: 18ch;
+}
+
+.process .route {
+	position: relative;
+	list-style: none;
+	padding: 0;
+	margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+	--gap: clamp(1.25rem, 3vw, 2.75rem);
+	display: grid;
+	grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
+	gap: 0 var(--gap);
+}
+
+/* строки подсетки: остановка, заголовок, текст, итог стоят на одной высоте во всех колонках */
+.process .stop {
+	position: relative;
+	display: grid;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	align-content: start;
+}
+
+/* отрезок линии от этой остановки до следующей; у финиша его нет */
+.process .stop:not(.last)::before {
+	content: '';
+	position: absolute;
+	top: 0.6875rem;
+	left: 0.6875rem;
+	width: calc(100% + var(--gap));
+	height: 3px;
+	margin-top: -1.5px;
+	background: var(--color-ink);
+	transform-origin: left center;
+}
+
+/* остановка: кольцо на линии; финиш закрашен красным */
+.process .node {
+	position: relative;
+	z-index: 1;
+	width: 1.375rem;
+	height: 1.375rem;
+	border: 3px solid var(--color-ink);
+	border-radius: 50%;
+	background: #fff;
+}
+
+.process .last .node {
+	border-color: var(--color-red);
+	background: var(--color-red);
+	box-shadow: inset 0 0 0 3px #fff;
+}
+
+.process .stop h3 {
+	margin-top: 1.25rem;
+	font-family: var(--font-serif);
+	font-size: clamp(1.5rem, 1.15rem + 0.8vw, 1.875rem);
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+.process .text {
+	margin-top: 0.6rem;
+	color: var(--color-ink-2);
+}
+
+/* итог этапа прижат к низу, чтобы итоги стояли на одной линии */
+.process .result {
+	padding-top: 1.25rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.process .result-label {
+	display: block;
+	margin-bottom: 0.3rem;
+	padding-top: 0.75rem;
+	border-top: 1px dashed var(--color-ink-2);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--color-red-deep);
+}
+
+/* линия прорисовывается слева направо, остановки загораются по очереди */
+@media (prefers-reduced-motion: no-preference) {
+	.js .process .stop::before {
+		transform: scaleX(0);
+		transition: transform 0.5s var(--ease-out-soft);
+		transition-delay: calc(var(--i) * 0.25s + 0.2s);
+	}
+	.js .process .node {
+		scale: 0.4;
+		opacity: 0;
+		transition:
+			scale 0.35s var(--ease-out-soft),
+			opacity 0.35s var(--ease-out-soft);
+		transition-delay: calc(var(--i) * 0.25s + 0.1s);
+	}
+	.js .process .route.on .stop::before {
+		transform: none;
+	}
+	.js .process .route.on .node {
+		scale: 1;
+		opacity: 1;
+	}
+}
+
+/* полоса внизу разворота: список того, что подготовить до первого звонка */
+.process .needed {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+	gap: 1rem clamp(1.25rem, 3vw, 2.75rem);
+	align-items: start;
+	margin-top: clamp(3rem, 6vw, 4.5rem);
+	padding: clamp(1.5rem, 3vw, 2.25rem);
+	/* тёмная плашка: следующий разворот кирпичный, так полоса не сливается с ним */
+	background: var(--color-ink);
+	color: #fff;
+}
+
+.process .needed-title {
+	font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+.process .needed ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem 2rem;
+}
+
+.process .needed li {
+	position: relative;
+	padding-left: 1.4rem;
+}
+
+.process .needed li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0.55em;
+	width: 0.55rem;
+	height: 0.55rem;
+	background: var(--color-red);
+}
+
+/* уже 1024px маршрут становится вертикальным: линия слева, остановки сверху вниз */
+@media (max-width: 1023px) {
+	.process .route {
+		grid-template-columns: minmax(0, 1fr);
+		padding-inline-start: 2.5rem;
+	}
+	.process .stop {
+		display: block;
+		grid-row: auto;
+		padding-bottom: 2.25rem;
+	}
+	.process .stop:not(.last)::before {
+		top: 1rem;
+		left: -1.9375rem;
+		width: 3px;
+		height: 100%;
+		margin-top: 0;
+		transform-origin: center top;
+	}
+	.process .node {
+		position: absolute;
+		left: -2.5rem;
+		top: 0.35rem;
+	}
+	.process .stop h3 {
+		margin-top: 0;
+	}
+	.process .result {
+		margin-top: 0;
+		max-width: 34rem;
+	}
+	.process .text {
+		max-width: 40rem;
+	}
+	.process .needed {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+	.js .process .stop::before {
+		transform: scaleY(0);
+	}
+}
+
+@media (max-width: 599px) {
+	.process .needed ul {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Вопросы ---------- */
+
+.about {
+	background: var(--color-brick);
+	padding-block: var(--space-section);
+}
+
+.about .grid {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 3rem clamp(2.5rem, 6vw, 7rem);
+	align-items: start;
+}
+
+.about .lead {
+	margin-top: 1.5rem;
+}
+
+.about .facts {
+	margin: 2rem 0 0;
+}
+
+.about .facts div {
+	display: flex;
+	gap: 1rem;
+	padding-block: 0.75rem;
+	border-top: 1px solid var(--color-line);
+}
+
+.about .facts dt {
+	min-width: 7rem;
+	color: var(--color-ink-2);
+}
+
+.about .facts dd {
+	margin: 0;
+	font-weight: 500;
+}
+
+.about .portrait {
+	margin: 2.5rem 0 0;
+	max-width: 30rem;
+}
+
+.about .portrait img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 50% 30%;
+}
+
+.about .pair {
+	padding-block: 1.75rem;
+	border-top: 1px solid var(--color-line);
+}
+
+.about .pair:first-child {
+	border-top: 1.5px solid var(--color-ink);
+}
+
+.about .pull {
+	margin: 0.75rem 0 2rem;
+	padding: 0.25rem 0 0.25rem clamp(1rem, 3vw, 2.5rem);
+	border-inline-start: 4px solid var(--color-red);
+}
+
+.about .pull p {
+	font-family: var(--font-serif);
+	font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.625rem);
+	line-height: 1.12;
+	color: var(--color-red-deep);
+	max-width: 22ch;
+	text-wrap: balance;
+}
+
+.about .pull p::before {
+	content: '«';
+}
+
+.about .pull p::after {
+	content: '»';
+}
+
+.about .q {
+	font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2.125rem);
+	line-height: 1.12;
+}
+
+.about .a {
+	margin-top: 0.75rem;
+	color: var(--color-ink-2);
+	max-width: 40rem;
+}
+
+@media (max-width: 899px) {
+	.about .grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.about .portrait {
+		margin-top: 2rem;
+	}
+}
+
+/* ---------- Кейсы и отзывы ---------- */
+
+.proof {
+	padding-block: var(--space-section);
+}
+
+.proof .cases,
+.proof .reviews {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.proof article,
+.proof figure {
+	margin: 0;
+	border-top: 1.5px solid var(--color-ink);
+	padding-top: 1.25rem;
+}
+
+.proof article h3 {
+	font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+	line-height: 1.12;
+}
+
+.proof article p {
+	margin-top: 0.75rem;
+	color: var(--color-ink-2);
+}
+
+.proof blockquote {
+	margin: 0;
+	font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+	line-height: 1.25;
+}
+
+.proof figcaption {
+	margin-top: 1rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.proof figcaption span {
+	color: var(--color-ink-2);
+	font-size: 0.9375rem;
+}
+
+/* ---------- Контакты и подвал ---------- */
+
+.contact {
+	background: var(--color-red);
+	color: #fff;
+	padding-top: var(--space-section);
+	padding-bottom: 2rem;
+}
+
+.contact .top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(20rem, 33rem);
+	gap: 3rem clamp(2.5rem, 6vw, 6rem);
+	align-items: start;
+}
+
+.contact .title {
+	margin-top: 1rem;
+	font-size: clamp(2.5rem, 1.3rem + 3.6vw, 5.25rem);
+	line-height: 1;
+	letter-spacing: -0.01em;
+	max-width: 15ch;
+}
+
+.contact .lead {
+	margin-top: 1.5rem;
+}
+
+.contact .actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2.25rem;
+}
+
+.contact .direct {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem clamp(2rem, 5vw, 4rem);
+	margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+}
+
+.contact .direct dt {
+	font-size: 0.875rem;
+}
+
+.contact .direct dd {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+}
+
+.contact .direct a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	text-decoration: underline;
+	text-decoration-color: rgb(255 255 255 / 0.45);
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+	.contact .direct a:hover {
+		text-decoration-color: #fff;
+	}
+}
+
+.contact .base {
+	margin-top: clamp(4rem, 9vw, 7rem);
+	padding-top: 1.25rem;
+	border-top: 1px solid rgb(255 255 255 / 0.4);
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem 2rem;
+	flex-wrap: wrap;
+	font-size: 0.875rem;
+}
+
+.contact .sign {
+	font-size: 1.75rem;
+	line-height: 1;
+}
+
+@media (max-width: 1023px) {
+	.contact .top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.contact .top > .coupon {
+		max-width: 34rem;
+		margin-inline: 0.5rem;
+	}
+}
+
+@media (max-width: 639px) {
+	.contact .direct {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.contact .actions .btn {
+		width: 100%;
+	}
+}
+
+/* ---------- Купон ---------- */
+
+.coupon {
+	position: relative;
+	background: #fff;
+	color: var(--color-ink);
+	padding: clamp(1.25rem, 2.5vw, 1.75rem);
+	/* линия отреза, как у купона в журнале */
+	outline: 1.5px dashed rgb(255 255 255 / 0.85);
+	outline-offset: 0.5rem;
+}
+
+.coupon .c-title {
+	font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+.coupon .c-sub {
+	margin-top: 0.4rem;
+	font-size: 0.9375rem;
+	color: var(--color-ink-2);
+}
+
+.coupon fieldset {
+	border: 0;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	min-width: 0;
+}
+
+.coupon legend {
+	padding: 0;
+	margin-bottom: 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.coupon .chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.coupon .chip {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.75rem;
+	padding: 0.35rem 0.85rem 0.35rem 0.65rem;
+	border: 1.5px solid var(--color-line);
+	border-radius: 999px;
+	font-size: 0.9375rem;
+	cursor: pointer;
+	transition:
+		border-color 150ms ease-out,
+		background-color 150ms ease-out;
+}
+
+.coupon .chip input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+/* отметка видна и без цвета: пустой квадрат или круг, затем галочка или точка */
+.coupon .mark {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	border: 1.5px solid var(--color-ink-2);
+	border-radius: 0.2rem;
+	background: no-repeat center / 0.7rem;
+}
+
+.coupon .radio .mark {
+	border-radius: 50%;
+}
+
+@media (hover: hover) {
+	.coupon .chip:hover {
+		border-color: var(--color-ink-2);
+	}
+}
+
+.coupon .chip:has(:checked) {
+	border-color: var(--color-red);
+	background: #fbe9ea;
+}
+
+.coupon .chip:has(:checked) .mark {
+	border-color: var(--color-red);
+	background-color: var(--color-red);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.coupon .radio:has(:checked) .mark {
+	background-image: none;
+	box-shadow: inset 0 0 0 0.2rem #fff;
+}
+
+.coupon .chip:has(:focus-visible) {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 2px;
+}
+
+.coupon .p-label {
+	margin-top: 1.25rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.coupon .preview {
+	margin-top: 0.4rem;
+	padding: 0.85rem 1rem;
+	background: var(--color-brick);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	user-select: all;
+}
+
+.coupon .c-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.coupon .c-copy {
+	cursor: pointer;
+	background: transparent;
+	color: var(--color-ink);
+	border: 1.5px solid var(--color-ink);
+}
+
+@media (hover: hover) {
+	.coupon .c-copy:hover {
+		background: var(--color-brick);
+	}
+}
+
+.coupon .status {
+	margin-top: 0.6rem;
+	min-height: 1.4em;
+	font-size: 0.875rem;
+	color: var(--color-ink-2);
+}
+
+@media (max-width: 479px) {
+	.coupon .c-actions .btn {
+		width: 100%;
+	}
+}
+
+/* ---------- Отличия от исходных стилей ---------- */
+
+/* купон белый, поэтому рамка фокуса на нём тёмная */
+.contact .coupon :focus-visible {
+	outline-color: var(--color-ink);
+}
+
+/* панель администратора сверху: шапка сдвигается под неё */
+.admin-bar {
+	--admin-bar: 32px;
+}
+
+.admin-bar .bar {
+	top: var(--admin-bar);
+}
+
+.admin-bar .menu {
+	top: var(--admin-bar);
+}
+
+html:has(.admin-bar) {
+	scroll-padding-top: calc(4.5rem + 32px);
+}
+
+@media (max-width: 782px) {
+	.admin-bar {
+		--admin-bar: 46px;
+	}
+	html:has(.admin-bar) {
+		scroll-padding-top: calc(4.5rem + 46px);
+	}
+	/* на узком экране WordPress отпускает панель вместе со страницей, и под ней оставалась бы щель */
+	#wpadminbar {
+		position: fixed;
+	}
+}
+
+/* ---------- Страницы WordPress: политика, записи, 404 ---------- */
+
+.entry {
+	min-height: 70vh;
+	padding-top: calc(4rem + var(--space-section));
+	padding-bottom: var(--space-section);
+}
+
+.entry .headline {
+	max-width: 20ch;
+	margin-top: 0;
+}
+
+/* «конфиденциальности» должно помещаться в строку и на телефоне 320 */
+@media (max-width: 639px) {
+	.entry .headline {
+		font-size: clamp(1.5rem, 7.6vw, 3rem);
+		hyphens: auto;
+	}
+}
+
+.entry .date {
+	margin-top: 1rem;
+	font-size: 0.9375rem;
+	color: var(--color-ink-2);
+}
+
+.entry .actions {
+	margin-top: 2rem;
+}
+
+.entry .lead {
+	margin-top: 1.5rem;
+}
+
+.entry-text {
+	max-width: 44rem;
+	margin-top: 2.5rem;
+	overflow-wrap: break-word;
+}
+
+.entry-text > * + * {
+	margin-top: 1.1em;
+}
+
+.entry-text h2,
+.entry-text h3,
+.entry-text h4 {
+	line-height: 1.15;
+}
+
+.entry-text h2 {
+	margin-top: 1.5em;
+	font-family: var(--font-serif);
+	font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+}
+
+.entry-text h3,
+.entry-text h4 {
+	margin-top: 1.6em;
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.entry-text a:not([class]) {
+	color: var(--color-red-deep);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.entry-text ul,
+.entry-text ol {
+	padding-inline-start: 1.4em;
+}
+
+.entry-text ul {
+	list-style: disc;
+}
+
+.entry-text ol {
+	list-style: decimal;
+}
+
+.entry-text li + li {
+	margin-top: 0.4em;
+}
+
+.entry-text li::marker {
+	color: var(--color-red);
+}
+
+.entry-text blockquote {
+	padding-inline-start: 1.25rem;
+	border-inline-start: 4px solid var(--color-red);
+	font-family: var(--font-serif);
+	font-size: 1.375rem;
+	line-height: 1.3;
+}
+
+.entry-text table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+}
+
+.entry-text .wp-block-table {
+	overflow-x: auto;
+}
+
+/* .wp-block-table: у редактора своя рамка вокруг каждой ячейки */
+.entry-text th,
+.entry-text td,
+.entry-text .wp-block-table th,
+.entry-text .wp-block-table td {
+	padding: 0.6rem 1rem 0.6rem 0;
+	border: 0;
+	border-bottom: 1px solid var(--color-line);
+	text-align: start;
+	vertical-align: top;
+}
+
+/* кнопка из редактора выглядит как кнопки сайта */
+.entry-text .wp-block-button__link {
+	padding: 1rem 1.65rem;
+	border-radius: 999px;
+	background-color: var(--color-red);
+	color: #fff;
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.1;
+	text-decoration: none;
+}
+
+.entry-text figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	color: var(--color-ink-2);
+}
+
+.post-list {
+	max-width: 44rem;
+	margin-top: 2.5rem;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.post-list li {
+	padding-block: 1.5rem;
+	border-top: 1px solid var(--color-line);
+}
+
+.post-list a {
+	font-family: var(--font-serif);
+	font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+	line-height: 1.15;
+}
+
+.post-list .date {
+	margin-top: 0.25rem;
+}
+
+.post-list p:last-child {
+	margin-top: 0.5rem;
+	color: var(--color-ink-2);
+}
+
+@media (hover: hover) {
+	.post-list a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--color-red);
+		text-decoration-thickness: 1px;
+	}
+}
+
+.entry .pagination {
+	margin-top: 2rem;
+}
+
+.entry .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.entry .page-numbers {
+	display: grid;
+	place-items: center;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding-inline: 0.75rem;
+	border: 1.5px solid var(--color-line);
+	border-radius: 999px;
+}
+
+.entry .page-numbers.current {
+	border-color: var(--color-red);
+	background: var(--color-red);
+	color: #fff;
+}
+
+/* ---------- Куки: лист отчёта у нижнего края ---------- */
+
+.cookies {
+	position: fixed;
+	inset: auto 0 0;
+	/* ниже шапки и меню: открытое меню закрывает лист целиком */
+	z-index: 30;
+	max-height: calc(100dvh - 4rem - var(--admin-bar));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-block: 0.9rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+	background: #fff;
+	color: var(--color-ink);
+	border-top: 2px solid var(--color-ink);
+	box-shadow: 0 -20px 48px -20px rgb(21 26 40 / 0.4);
+}
+
+.cookies:focus {
+	outline: none;
+}
+
+.cookies:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: -6px;
+}
+
+.cookies .ck-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 1fr) auto;
+	gap: 1rem clamp(1.5rem, 4vw, 4rem);
+	align-items: center;
+}
+
+.cookies .ck-title {
+	font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.875rem);
+	line-height: 1.1;
+}
+
+.cookies .ck-text {
+	margin-top: 0.4rem;
+	max-width: 40rem;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	color: var(--color-ink-2);
+}
+
+.cookies .policy-link {
+	display: inline-block;
+	padding-block: 0.4rem;
+	font-size: 0.9375rem;
+	text-decoration: underline;
+	text-decoration-color: var(--color-red);
+	text-underline-offset: 0.2em;
+}
+
+.cookies .ck-sheet {
+	position: relative;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+}
+
+.cookies .ck-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	padding-block: 0.4rem;
+	border-bottom: 1px solid var(--color-line);
+}
+
+.cookies .ck-row dt {
+	min-width: 0;
+	color: var(--color-ink-2);
+}
+
+.cookies .ck-row dd {
+	flex-shrink: 0;
+}
+
+.cookies .ck-total {
+	padding-bottom: 0;
+	border-top: 2px solid var(--color-ink);
+	border-bottom: 0;
+	margin-top: -1px;
+	font-weight: 600;
+}
+
+.cookies .ck-total dt {
+	color: inherit;
+}
+
+.cookies .ck-state.is-on {
+	color: var(--color-red-deep);
+	font-weight: 600;
+}
+
+/* штамп ложится на лист один раз, когда посетитель решил */
+.cookies .ck-stamp {
+	position: absolute;
+	inset-inline-start: 46%;
+	top: 50%;
+	padding: 0.3rem 0.8rem 0.4rem;
+	border: 3px solid currentColor;
+	outline: 1px solid currentColor;
+	outline-offset: 2px;
+	border-radius: 0.35rem;
+	background: rgb(255 255 255 / 0.82);
+	color: var(--color-red);
+	font-size: 1.5rem;
+	line-height: 1;
+	white-space: nowrap;
+	translate: -50% -50%;
+	rotate: -8deg;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.cookies .ck-stamp.on {
+	visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.cookies .ck-stamp.on {
+		animation: stamp 260ms cubic-bezier(0.3, 0, 0.2, 1) both;
+	}
+}
+
+@keyframes stamp {
+	from {
+		opacity: 0;
+		scale: 1.7;
+	}
+	60% {
+		opacity: 1;
+		scale: 0.96;
+	}
+}
+
+.cookies .ck-actions {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.cookies .btn {
+	min-height: 2.875rem;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: manipulation;
+}
+
+.cookies .ck-no {
+	border: 1.5px solid var(--color-ink);
+}
+
+@media (hover: hover) {
+	.cookies .ck-no:hover {
+		background: var(--color-brick);
+	}
+}
+
+@media (max-width: 1023px) {
+	.cookies .ck-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: start;
+	}
+	.cookies .ck-actions {
+		grid-column: 1 / -1;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 639px) {
+	.cookies .ck-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.6rem;
+	}
+	.cookies .ck-text {
+		margin-top: 0.3rem;
+		font-size: 0.875rem;
+		line-height: 1.4;
+	}
+	.cookies .ck-sheet,
+	.cookies .policy-link {
+		font-size: 0.875rem;
+	}
+	.cookies .ck-row {
+		padding-block: 0.25rem;
+	}
+	.cookies .btn {
+		padding-inline: 0.6rem;
+		font-size: 0.9375rem;
+	}
+}
+
+@media (max-width: 359px) {
+	.cookies .btn {
+		padding-inline: 0.25rem;
+		font-size: 0.875rem;
+	}
+}
+
+/* пока лист открыт, он не закрывает конец страницы и поля, до которых дошли клавишей Tab */
+html {
+	scroll-padding-bottom: var(--cookies, 0px);
+}
+
+.contact {
+	padding-bottom: calc(2rem + var(--cookies, 0px));
+}
+
+.contact .base-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.5rem;
+}
+
+.contact .base-links > * {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	cursor: pointer;
+	text-decoration: underline;
+	text-decoration-color: rgb(255 255 255 / 0.45);
+	text-underline-offset: 0.2em;
+	transition: text-decoration-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+	.contact .base-links > :hover {
+		text-decoration-color: #fff;
+	}
+}
+
+@media print {
+	.cookies {
+		display: none;
+	}
+}
+
+/* ---------- Политика: короткая версия листом, полная с оглавлением ---------- */
+
+.entry-text:has(> .policy-full) {
+	max-width: none;
+}
+
+.entry-text > .policy-intro {
+	max-width: 38rem;
+	font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+	line-height: 1.55;
+	color: var(--color-ink-2);
+}
+
+.entry-text > .policy-brief {
+	margin-top: clamp(2rem, 4vw, 3rem);
+	padding: clamp(1.25rem, 3.4vw, 3rem);
+	background: var(--color-brick);
+}
+
+.policy-brief h2 {
+	margin-top: 0;
+}
+
+.policy-brief .wp-block-table {
+	margin-top: 1.25rem;
+	padding: clamp(1rem, 2.4vw, 2rem);
+	background: #fff;
+	box-shadow:
+		0 1px 0 rgb(21 26 40 / 0.04),
+		0 24px 48px -28px rgb(21 26 40 / 0.35);
+}
+
+.policy-brief .wp-block-table table {
+	font-size: 1rem;
+}
+
+.policy-brief .wp-block-table thead {
+	border-bottom: 2px solid var(--color-ink);
+}
+
+.policy-brief .wp-block-table thead th {
+	padding-top: 0;
+	border-bottom: 0;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	color: var(--color-ink-2);
+}
+
+.policy-brief .wp-block-table tbody th {
+	width: 34%;
+	font-family: var(--font-serif);
+	font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+/* последняя строка — итог отчёта */
+.policy-brief .wp-block-table tbody tr:last-child > * {
+	border-top: 2px solid var(--color-ink);
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.policy-brief .wp-block-table tbody tr:last-child td:last-child {
+	font-family: var(--font-serif);
+	font-size: 1.75rem;
+	line-height: 1;
+	color: var(--color-red-deep);
+}
+
+.entry-text > .policy-full {
+	display: grid;
+	grid-template-columns: minmax(0, 17rem) minmax(0, 44rem);
+	gap: clamp(2rem, 6vw, 6rem);
+	margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.policy-toc {
+	position: sticky;
+	top: calc(6rem + var(--admin-bar));
+	align-self: start;
+	font-size: 1rem;
+	line-height: 1.35;
+}
+
+.policy-toc strong {
+	font-family: var(--font-serif);
+	font-size: 1.375rem;
+	font-weight: 400;
+}
+
+.policy-toc ol {
+	margin-top: 0.75rem;
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+.policy-toc li + li {
+	margin-top: 0;
+}
+
+.entry-text .policy-toc a {
+	display: block;
+	padding-block: 0.45rem;
+	color: inherit;
+	text-decoration-color: transparent;
+	transition: text-decoration-color 150ms ease-out;
+}
+
+@media (hover: hover) {
+	.entry-text .policy-toc a:hover {
+		text-decoration-color: var(--color-red);
+	}
+}
+
+/* без theme.json WordPress кладёт содержимое группы ещё в одну обёртку: в сетке её быть не должно */
+.policy-full > .wp-block-group__inner-container {
+	display: contents;
+}
+
+:is(.policy-text, .policy-text > .wp-block-group__inner-container) > * + * {
+	margin-top: 1.1em;
+}
+
+:is(.policy-text, .policy-text > .wp-block-group__inner-container) > h2 {
+	margin-top: 2em;
+	scroll-margin-top: 1rem;
+}
+
+:is(.policy-text, .policy-text > .wp-block-group__inner-container) > h2:first-child {
+	margin-top: 0;
+}
+
+:is(.policy-text, .policy-text > .wp-block-group__inner-container) > h3 {
+	margin-top: 1.8em;
+}
+
+:is(.policy-text, .policy-text > .wp-block-group__inner-container) > h3 + .wp-block-table {
+	margin-top: 0.5rem;
+}
+
+.policy-text .wp-block-table tbody th {
+	width: 11.5rem;
+	font-weight: 500;
+	color: var(--color-ink-2);
+}
+
+.policy-text .wp-block-table td:last-child {
+	padding-right: 0;
+}
+
+.policy-text code {
+	font-family: ui-monospace, Consolas, monospace;
+	font-size: 0.9em;
+}
+
+@media (max-width: 1023px) {
+	.entry-text > .policy-full {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
+	}
+	.policy-toc {
+		position: static;
+		font-size: 1.0625rem;
+	}
+	.entry-text .policy-toc a {
+		padding-block: 0.6rem;
+		text-decoration-color: var(--color-line);
+	}
+}
+
+/* на телефоне строка таблицы складывается в столбик: данные, зачем, срок */
+@media (max-width: 639px) {
+	.policy-brief .wp-block-table thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+	.policy-brief .wp-block-table {
+		position: relative;
+	}
+	.policy-brief .wp-block-table :is(tbody, tr, th, td),
+	.policy-text .wp-block-table:not(:has(thead)) :is(tbody, tr, th, td) {
+		display: block;
+		width: auto;
+	}
+	.policy-brief .wp-block-table table,
+	.policy-text .wp-block-table:not(:has(thead)) table {
+		display: block;
+	}
+	.policy-brief .wp-block-table tbody tr,
+	.policy-text .wp-block-table:not(:has(thead)) tr {
+		padding-block: 0.85rem;
+		border-bottom: 1px solid var(--color-line);
+	}
+	.policy-brief .wp-block-table tbody tr:first-child {
+		padding-top: 0;
+	}
+	.policy-brief .wp-block-table tbody tr :is(th, td),
+	.policy-text .wp-block-table:not(:has(thead)) :is(th, td) {
+		width: auto;
+		padding: 0;
+		border: 0;
+	}
+	.policy-brief .wp-block-table tbody td {
+		margin-top: 0.3rem;
+	}
+	.policy-brief .wp-block-table tbody td:last-child {
+		font-weight: 600;
+	}
+	.policy-brief .wp-block-table tbody tr:last-child {
+		padding-bottom: 0;
+		border-top: 1px solid var(--color-ink);
+		border-bottom: 0;
+	}
+	.policy-brief .wp-block-table tbody tr:last-child > * {
+		border-top: 0;
+	}
+	.policy-brief .wp-block-table tbody tr:last-child td:last-child {
+		margin-top: 0.5rem;
+		font-weight: 400;
+	}
+}
+
+/* ---------- Меньше движения ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-delay: 0ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+		transition-delay: 0ms !important;
+	}
+}

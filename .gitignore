@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 _photos_raw
 
 .claude
+
+# Архивы WordPress собираются командой python wordpress/build.py
+/wordpress/dist
