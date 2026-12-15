@@ -107,6 +107,14 @@ function marina_sanitize_field( $field, $value, $previous, &$errors ) {
 			$errors[] = sprintf( '%s: введите имя вида @Mapina_finance, латинскими буквами. Пока оставлено прежнее.', $field['label'] );
 			return $previous;
 
+		case 'verify':
+			$tags = marina_verify_tags( $value );
+			if ( '' === $tags && '' !== trim( $value ) ) {
+				$errors[] = sprintf( '%s: вставьте мета-тег целиком, вида <meta name="yandex-verification" content="…" />. Пока оставлено прежнее.', $field['label'] );
+				return $previous;
+			}
+			return $tags;
+
 		case 'code':
 			return trim( str_replace( array( "\r\n", "\r" ), "\n", wp_check_invalid_utf8( $value ) ) );
 
@@ -413,8 +421,8 @@ function marina_render_field( $field, $name, $id, $value, $path ) {
 	} else {
 		printf( '<label for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $common собран из экранированных частей.
-		if ( 'code' === $field['type'] ) {
-			printf( '<textarea %s rows="6" class="code" spellcheck="false" autocomplete="off">%s</textarea>', $common, esc_textarea( $value ) );
+		if ( 'code' === $field['type'] || 'verify' === $field['type'] ) {
+			printf( '<textarea %s rows="%d" class="code" spellcheck="false" autocomplete="off">%s</textarea>', $common, 'code' === $field['type'] ? 6 : 3, esc_textarea( $value ) );
 		} elseif ( 'textarea' === $field['type'] || 'lines' === $field['type'] ) {
 			$text = is_array( $value ) ? implode( "\n", $value ) : $value;
 			$rows = 'lines' === $field['type'] ? count( (array) $value ) + 1 : (int) ceil( strlen( $text ) / 150 ) + 1;

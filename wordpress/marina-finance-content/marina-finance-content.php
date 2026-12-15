@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Марина Finance: содержание сайта
  * Description:       Тексты, фото, контакты, вопросы, кейсы и отзывы сайта «Марина Finance». Всё правится в разделе «Содержание сайта». Внешний вид задаёт тема «Марина Finance».
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MARINA_CONTENT_VERSION', '1.1.0' );
+define( 'MARINA_CONTENT_VERSION', '1.2.0' );
 define( 'MARINA_CONTENT_FILE', __FILE__ );
 define( 'MARINA_CONTENT_OPTION', 'marina_content' );
 define( 'MARINA_CONTENT_PREV', 'marina_content_prev' );

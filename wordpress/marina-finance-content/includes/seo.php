@@ -13,6 +13,38 @@ function marina_has_seo_plugin() {
 	return (bool) apply_filters( 'marina_has_seo_plugin', $found );
 }
 
+/**
+ * Мета-теги подтверждения сайта (Яндекс Вебмастер, Google Search Console, Bing), собранные заново из вставленного текста.
+ * Остаются только имя и код, поэтому ничего другого на страницу не попадёт.
+ *
+ * @param string $text Вставленные мета-теги.
+ * @return string По тегу на строку.
+ */
+function marina_verify_tags( $text ) {
+	$tags = array();
+	preg_match_all( '/<meta\s[^>]*>/i', (string) $text, $found );
+	foreach ( $found[0] as $meta ) {
+		if ( preg_match( '/\bname\s*=\s*["\']([a-z0-9._-]+)["\']/i', $meta, $name )
+			&& preg_match( '/\bcontent\s*=\s*["\']([A-Za-z0-9_=+:.\/-]{4,200})["\']/', $meta, $code )
+			&& preg_match( '/(verification|^msvalidate\.01)$/i', $name[1] ) ) {
+			$tags[] = '<meta name="' . esc_attr( strtolower( $name[1] ) ) . '" content="' . esc_attr( $code[1] ) . '" />';
+		}
+	}
+	return implode( "\n", array_unique( $tags ) );
+}
+
+// На всех страницах и даже рядом с SEO-плагином: поисковик проверяет главную, лишний дубль ему не мешает.
+add_action(
+	'wp_head',
+	static function () {
+		$tags = marina_verify_tags( marina_get( 'seo.verify' ) );
+		if ( '' !== $tags ) {
+			echo $tags . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- собрано и экранировано в marina_verify_tags().
+		}
+	},
+	1
+);
+
 add_filter(
 	'pre_get_document_title',
 	static function ( $title ) {
