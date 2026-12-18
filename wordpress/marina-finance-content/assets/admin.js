@@ -50,6 +50,66 @@
 		if (wrong) show(wrong.closest('.marina-panel').id, false);
 	});
 
+	/* ---------- Коды сервисов: сломанный скрипт не сохраняем ---------- */
+
+	// Мессенджеры портят код при пересылке: Telegram, например, съедает «||» как разметку спойлера.
+	// Такой скрипт на сайте молча не выполнится, поэтому проверяем его здесь, до сохранения.
+	const scriptTypes = ['', 'text/javascript', 'application/javascript', 'module'];
+
+	function codeError(code) {
+		const box = document.createElement('template');
+		box.innerHTML = code;
+		for (const script of box.content.querySelectorAll('script:not([src])')) {
+			const type = (script.getAttribute('type') || '').trim().toLowerCase();
+			if (!scriptTypes.includes(type) || type === 'module') continue;
+			try {
+				new Function(script.textContent);
+			} catch (error) {
+				return error.message;
+			}
+		}
+		return '';
+	}
+
+	function checkCode(field) {
+		const message = codeError(field.value);
+		const id = field.id + '-error';
+		let note = document.getElementById(id);
+		if (!message) {
+			note?.remove();
+			field.removeAttribute('aria-invalid');
+			field.setAttribute('aria-describedby', (field.getAttribute('aria-describedby') || '').replace(id, '').trim());
+			if (!field.getAttribute('aria-describedby')) field.removeAttribute('aria-describedby');
+			return true;
+		}
+		if (!note) {
+			note = document.createElement('p');
+			note.id = id;
+			note.className = 'marina-code-error';
+			field.after(note);
+			field.setAttribute('aria-describedby', ((field.getAttribute('aria-describedby') || '') + ' ' + id).trim());
+		}
+		note.textContent = `В коде ошибка, на сайте он не заработает (${message}). Скопируйте код заново из кабинета сервиса или из файла, не из сообщения в мессенджере.`;
+		field.setAttribute('aria-invalid', 'true');
+		return false;
+	}
+
+	form.addEventListener('change', (e) => {
+		if (e.target.matches('[data-marina-code]')) checkCode(e.target);
+	});
+	form.addEventListener(
+		'submit',
+		(e) => {
+			const broken = [...form.querySelectorAll('[data-marina-code]')].filter((field) => !checkCode(field));
+			if (!broken.length) return;
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			show(broken[0].closest('.marina-panel').id, false);
+			broken[0].focus();
+		},
+		true
+	);
+
 	/* ---------- Несохранённые изменения ---------- */
 
 	const note = form.querySelector('.marina-dirty');

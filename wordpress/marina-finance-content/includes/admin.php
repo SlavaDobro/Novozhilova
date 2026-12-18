@@ -422,7 +422,7 @@ function marina_render_field( $field, $name, $id, $value, $path ) {
 		printf( '<label for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- $common собран из экранированных частей.
 		if ( 'code' === $field['type'] || 'verify' === $field['type'] ) {
-			printf( '<textarea %s rows="%d" class="code" spellcheck="false" autocomplete="off">%s</textarea>', $common, 'code' === $field['type'] ? 6 : 3, esc_textarea( $value ) );
+			printf( '<textarea %s rows="%d" class="code" spellcheck="false" autocomplete="off"%s>%s</textarea>', $common, 'code' === $field['type'] ? 6 : 3, 'code' === $field['type'] ? ' data-marina-code' : '', esc_textarea( $value ) );
 		} elseif ( 'textarea' === $field['type'] || 'lines' === $field['type'] ) {
 			$text = is_array( $value ) ? implode( "\n", $value ) : $value;
 			$rows = 'lines' === $field['type'] ? count( (array) $value ) + 1 : (int) ceil( strlen( $text ) / 150 ) + 1;
