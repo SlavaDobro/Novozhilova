@@ -34,7 +34,7 @@
 ## Особенности
 
 - Модули из `src/lib` импортируются через `#lib/...` (поле `imports` в package.json): `.ts` с расширением `.js` (`#lib/site.js`), `.svelte` как есть.
-- Проект в OneDrive, поэтому Vite следит за файлами через polling (`vite.config.ts`).
+- Проект лежит в `E:\1\1\sait\Novozhilova`, OneDrive больше нет. Polling в `vite.config.ts` был обходом для OneDrive и убран 19.12.2026: Vite замечает правки и без него. Возвращать только если папка снова окажется в облачной синхронизации.
 - Факты (стаж, сертификаты, кейсы, отзывы) лежат в `facts` в `src/lib/site.ts`. Пустое поле скрывает свой блок.
 - Анимации: CSS и action `inview` из `src/lib/motion.ts`. Длительность Svelte-переходов задаётся через `ms()`. Всё движение выключается при `prefers-reduced-motion`.
 - Исходники фото лежат в `_photos_raw/`, папка в .gitignore. На сайте используются webp из `static/img/`.

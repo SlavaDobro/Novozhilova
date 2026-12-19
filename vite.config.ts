@@ -5,8 +5,6 @@ import { defineConfig } from 'vite';
 import process from 'node:process';
 
 export default defineConfig({
-	// папка лежит в OneDrive: без polling Vite не замечает изменения файлов
-	server: { watch: { usePolling: true, interval: 250 } },
 	plugins: [
 		tailwindcss(),
 		sveltekit({
